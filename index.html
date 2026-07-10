@@ -1,0 +1,3608 @@
+<!DOCTYPE html>
+<html lang="en" __gcrremoteframetoken="5691b5df53b5b1792cd7e6fab89117eb"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Norton University - Surgical Pathology 1 Quiz</title>
+<style>
+:root{
+  --page-bg:#ffffff;
+  --card-bg:#f8f9fa;
+  --text:#1a1a1a;
+  --muted:#666;
+  --border:#d7dce1;
+  --option-bg:#ffffff;
+  --option-hover:#f0f2f5;
+  --track:#e6e9ed;
+  --blue:#2f80ed;
+  --green:#25a55b;
+  --red:#d64545;
+  --bubble:#e0e0e0;
+  --shadow:0 12px 30px rgba(0,0,0,.10);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--page-bg);
+  color:var(--text);
+  min-height:100vh;
+  padding:24px 12px 90px;
+}
+#bgImage,#bgVideo,#bgOverlay{position:fixed;inset:0;pointer-events:none}
+#bgImage{z-index:-4;background-size:cover;background-position:center;background-repeat:no-repeat}
+#bgVideo{z-index:-5;width:100%;height:100%;object-fit:cover;display:none}
+#bgOverlay{z-index:-3;background:rgba(255,255,255,0)}
+.app{max-width:930px;margin:0 auto}
+.header{text-align:center;margin-bottom:18px}
+.header h1{margin:0;font-size:clamp(26px,5vw,42px);letter-spacing:.2px}
+.header p{margin:8px 0 0;font-size:clamp(16px,3vw,21px);font-weight:800;color:#333}
+.card{background:var(--card-bg);border:1px solid #edf0f3;box-shadow:var(--shadow);border-radius:22px;padding:22px}
+.session-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.session-title{font-weight:900;font-size:18px}
+.session-controls{display:flex;gap:10px;flex-wrap:wrap}
+button{border:0;border-radius:12px;padding:10px 14px;font-weight:800;cursor:pointer;background:#e9ecef;color:#222;transition:.15s ease}
+button:hover{filter:brightness(.96)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.primary{background:var(--blue);color:#fff}
+.success{background:#dcfce7;color:#166534}
+.danger{background:#fee2e2;color:#991b1b}
+.progress-wrap{height:12px;background:var(--track);border-radius:999px;overflow:hidden;margin:10px 0 14px}
+.progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--blue),var(--green));border-radius:999px;transition:width .25s ease}
+.bubbles{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 20px}
+.bubble{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--bubble);color:#444;border:3px solid transparent;font-size:13px;font-weight:900;cursor:pointer;user-select:none}
+.bubble.correct{background:var(--green);color:#fff}
+.bubble.wrong{background:var(--red);color:#fff}
+.bubble.active{border-color:var(--blue)}
+.meta{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:14px;margin-bottom:12px;flex-wrap:wrap}
+.question{font-size:clamp(19px,3.5vw,25px);line-height:1.35;font-weight:900;margin:8px 0 18px}
+.options{display:grid;gap:12px}
+.option{width:100%;text-align:left;background:var(--option-bg);border:1px solid var(--border);border-radius:16px;padding:15px 16px;font-size:16px;line-height:1.35;font-weight:700;color:var(--text)}
+.option:hover{background:var(--option-hover)}
+.option.correct{background:#e7f8ee;border-color:var(--green);color:#0c7039}
+.option.wrong{background:#fdeaea;border-color:var(--red);color:#a22626}
+.nav-row{display:flex;justify-content:space-between;gap:12px;margin-top:20px}
+.score-screen{text-align:center;padding:22px 8px}
+.score-circle{width:150px;height:150px;border-radius:50%;margin:12px auto 18px;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:900;color:#1a1a1a;background:radial-gradient(circle at center,var(--card-bg) 58%,transparent 59%),conic-gradient(var(--green) var(--score-deg,0deg),var(--track) 0deg)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.stat{background:#fff;border:1px solid var(--border);border-radius:16px;padding:14px}
+.stat strong{display:block;font-size:28px;margin-bottom:4px}
+.fab{position:fixed;right:18px;bottom:18px;width:58px;height:58px;border-radius:50%;background:var(--blue);color:#fff;font-size:25px;box-shadow:0 8px 20px rgba(0,0,0,.22);z-index:20}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.28);display:none;z-index:30;padding:14px;overflow:auto}
+.panel,.password-box{background:#fff;color:var(--text);width:min(100%,1080px);max-height:92vh;overflow:auto;margin:20px auto;border-radius:20px;box-shadow:var(--shadow);padding:18px}
+.password-box{max-width:420px;margin:70px auto}
+.password-box h2,.panel h2{margin:0}
+.panel-top{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:14px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.admin-actions{align-items:center;justify-content:flex-start;gap:12px;margin:14px 0 12px;padding:0;position:static;background:transparent;border-bottom:0}
+.admin-actions > button{touch-action:manipulation;user-select:none}
+.admin-actions #securityBtn,.admin-actions #smartMoveQuestionBtn{width:46px;height:46px;border-radius:50%;font-size:22px;display:inline-flex;align-items:center;justify-content:center;padding:0;line-height:1}
+.move-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#moveQuestionChecklist{max-height:260px;overflow:auto;background:#fff}
+#moveQuestionChecklist .check-row.active{background:#eaf2ff;border-radius:10px}
+@media(max-width:720px){.move-grid{grid-template-columns:1fr}}
+.admin-actions #resetOriginalBtn{order:90}
+.admin-actions #exportHtmlBtn{order:91}
+.admin-actions > button.free-placed,.admin-actions > button.dragging{position:static!important;left:auto!important;top:auto!important;width:auto!important;height:auto!important;margin:0!important;transform:none!important}
+.toolbar-hint{display:none}
+.icon-action-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.icon-action-btn{width:46px;height:46px;border-radius:50%;font-size:22px;display:inline-flex;align-items:center;justify-content:center;padding:0;line-height:1}
+.icon-action-btn.wide{width:auto;min-width:46px;border-radius:999px;padding:0 14px;font-size:15px}
+.icon-btn{width:46px;height:46px;border-radius:50%;font-size:22px;display:inline-flex;align-items:center;justify-content:center;padding:0;line-height:1}
+.grid{display:grid;grid-template-columns:280px 1fr;gap:16px}
+.list-box{max-height:65vh;overflow:auto;border:1px solid var(--border);border-radius:14px;padding:8px}
+.list-item{width:100%;display:block;text-align:left;border-radius:10px;padding:9px;margin:4px 0;background:#f3f4f6;border:1px solid transparent;font-size:13px}
+.list-item.active{border-color:var(--blue);background:#eaf2ff}
+label{display:block;font-weight:900;margin:10px 0 6px}
+textarea,input,select{width:100%;border:1px solid var(--border);border-radius:12px;padding:11px;font:inherit;background:#fff;color:var(--text)}
+textarea{min-height:90px;resize:vertical}
+.small-muted{color:#777;font-size:13px;line-height:1.4}
+.password-error{color:var(--red);font-weight:800;min-height:20px;margin-top:8px}
+.tool-box{display:none;background:#fff;border:1px solid var(--border);border-radius:16px;padding:14px;margin:12px 0}
+.option-row{display:flex;gap:8px;align-items:center;margin:8px 0}
+.option-row input{flex:1}
+.option-row button{white-space:nowrap;background:#fee2e2;color:#991b1b}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.tab.active{background:var(--blue);color:#fff}
+.tab-pane{display:none}
+.tab-pane.active{display:block}
+.checkbox-list{border:1px solid var(--border);border-radius:14px;padding:10px;max-height:360px;overflow:auto;background:#fff}
+.check-row{display:flex;align-items:flex-start;gap:8px;padding:8px;border-bottom:1px solid #eee}
+.check-row:last-child{border-bottom:0}
+.check-row input{width:auto;margin-top:2px}
+.admin-gear{width:46px;height:46px;border-radius:50%;background:var(--blue);color:#fff;font-size:22px;display:inline-flex;align-items:center;justify-content:center;box-shadow:none;z-index:10;margin:0}
+.slider-row{display:flex;gap:12px;align-items:center}
+.slider-row input{flex:1}
+@media(max-width:720px){
+  body{padding:14px 8px 86px}
+  .card{padding:16px;border-radius:18px}
+  .session-controls,.nav-row{width:100%}
+  .session-controls button,.nav-row button{flex:1}
+  .bubble{width:31px;height:31px;font-size:12px}
+  .stats{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr}
+  .list-box{max-height:210px}
+  .panel-top{flex-direction:column;align-items:flex-start}
+  .fab{width:54px;height:54px}
+  .option-row{align-items:stretch;flex-direction:column}
+}
+
+.password-field {
+  border:1px solid var(--border);
+  border-radius:4px;
+  padding:14px 12px 10px;
+  margin:12px 0 8px;
+}
+.password-field legend {
+  padding:0 8px;
+  font-size:13px;
+  color:#222;
+}
+.password-field input {
+  width:100%;
+  border:0;
+  outline:0;
+  padding:6px 0;
+  background:transparent;
+  border-radius:0;
+}
+.show-password-row {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin:8px 0 14px;
+  font-weight:700;
+}
+.show-password-row input {
+  width:18px;
+  height:18px;
+}
+.tool-box.active {
+  display:block;
+}
+
+
+.search-box {
+  background:#ffffff;
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:10px;
+  margin-bottom:10px;
+}
+.search-results {
+  max-height:190px;
+  overflow:auto;
+  margin-top:8px;
+}
+.search-result {
+  width:100%;
+  display:block;
+  text-align:left;
+  border-radius:10px;
+  padding:9px;
+  margin:4px 0;
+  background:#fff;
+  border:1px solid var(--border);
+  font-size:13px;
+}
+.search-result:hover {
+  background:#eaf2ff;
+  border-color:var(--blue);
+}
+.tool-box.active {
+  display:block;
+}
+
+
+.tab-row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px}
+.tab-btn{border:1px solid var(--border);background:#f1f3f5;color:#1a1a1a;border-radius:999px;padding:8px 12px;cursor:pointer}
+.tab-btn.active{background:#1976d2;color:white;border-color:#1976d2}
+.add-tab-panel{display:none}
+.add-tab-panel.active{display:block}
+.bulk-preview{border:1px solid var(--border);border-radius:12px;background:#fff;padding:10px;max-height:260px;overflow:auto;margin-top:10px}
+.bulk-preview-item{border-bottom:1px solid var(--border);padding:8px 0}
+.bulk-preview-item:last-child{border-bottom:0}
+.bulk-ok{color:#2e7d32;font-weight:700}
+.bulk-bad{color:#c62828;font-weight:700}
+
+
+.bulk-answer-select{
+  margin-top:6px;
+  width:100%;
+  max-width:260px;
+  padding:8px;
+  border-radius:8px;
+  border:1px solid var(--border);
+  background:#fff;
+}
+
+
+</style>
+<style>
+        @font-face {
+            font-family: 'NotoSans_online_security'; 
+            src: url(chrome-extension://llbcnfanfmjhpedaedhbcnpgeepdnnok/assets/fonts/noto-sans-regular.woff);
+        }
+
+        @font-face {
+            font-family: 'NotoSans_medium_online_security'; 
+            src: url(chrome-extension://llbcnfanfmjhpedaedhbcnpgeepdnnok/assets/fonts/noto-sans-medium.ttf);
+        }
+
+        @font-face {
+            font-family: 'NotoSans_bold_online_security'; 
+            src: url(chrome-extension://llbcnfanfmjhpedaedhbcnpgeepdnnok/assets/fonts/noto-sans-bold.woff);
+        }
+
+        @font-face {
+            font-family: 'NotoSans_semibold_online_security'; 
+            src: url(chrome-extension://llbcnfanfmjhpedaedhbcnpgeepdnnok/assets/fonts/noto-sans-semibold.ttf);
+        }
+</style></head>
+<body data-__gcrweb-annotatedpagecontent-processed="3CE02ECC62A12B7A2622F84E521C0041" style="background-color: rgb(255, 255, 255);">
+<div id="bgImage"></div>
+<video id="bgVideo" autoplay="" muted="" loop="" playsinline="" style="display: none;"></video>
+<div id="bgOverlay" style="background: rgba(255, 255, 255, 0.5);"></div>
+
+<div class="app">
+  <header class="header">
+    <h1 id="siteTitle">Norton University</h1>
+    <p id="siteSubtitle">Surgical Pathology 1 — Prof. CHEA KIM LONG</p>
+  </header>
+
+  <main class="card">
+    <div class="session-row">
+      <div class="session-title" id="sessionTitle">Session 1 of 5</div>
+      <div class="session-controls">
+        <button id="prevSessionBtn" disabled="">← Prev Session</button>
+        <button id="nextSessionBtn">Next Session →</button>
+      </div>
+    </div>
+    <div class="progress-wrap"><div class="progress-fill" id="progressFill" style="width: 0%;"></div></div>
+    <div class="bubbles" id="bubbles"><div class="bubble active">1</div><div class="bubble">2</div><div class="bubble">3</div><div class="bubble">4</div><div class="bubble">5</div><div class="bubble">6</div><div class="bubble">7</div><div class="bubble">8</div><div class="bubble">9</div><div class="bubble">10</div><div class="bubble">11</div><div class="bubble">12</div><div class="bubble">13</div><div class="bubble">14</div><div class="bubble">15</div><div class="bubble">16</div><div class="bubble">17</div><div class="bubble">18</div><div class="bubble">19</div><div class="bubble">20</div><div class="bubble">21</div><div class="bubble">22</div><div class="bubble">23</div><div class="bubble">24</div><div class="bubble">25</div><div class="bubble">26</div><div class="bubble">27</div><div class="bubble">28</div><div class="bubble">29</div><div class="bubble">30</div></div>
+
+    <section id="questionView">
+      <div class="meta"><span id="questionCounter">Question 1 of 30</span><span id="answeredCounter">Answered 0/30</span></div>
+      <div class="question" id="questionText">Definition of cbc lab?</div>
+      <div class="options" id="options"><button class="option">A. Histology lab</button><button class="option">B. Radiology lab</button><button class="option">C. Virology lab</button><button class="option">D. Brand of Med. lab</button></div>
+      <div class="nav-row">
+        <button id="prevBtn" disabled="">← Previous</button>
+        <button id="nextBtn" class="primary">Next →</button>
+      </div>
+    </section>
+
+    <section id="scoreView" class="score-screen" style="display:none">
+      <h2 id="scoreTitle">Session Complete</h2>
+      <div class="score-circle" id="scoreCircle">0%</div>
+      <div class="stats">
+        <div class="stat"><strong id="correctCount">0</strong>Correct</div>
+        <div class="stat"><strong id="wrongCount">0</strong>Wrong</div>
+        <div class="stat"><strong id="skippedCount">0</strong>Skipped</div>
+      </div>
+      <button class="primary" id="restartBtn">Restart this session</button>
+    </section>
+  </main>
+</div>
+
+<button class="fab" id="adminFab" title="Admin panel">✎</button>
+
+<div class="overlay" id="adminOverlay" style="display: none;">
+  <div id="passwordGate" class="password-box" style="display: block;">
+    <h2>Admin password</h2>
+    <div class="small-muted">Enter the password to edit questions.</div>
+    <fieldset class="password-field">
+      <legend>Enter your password</legend>
+      <input type="password" id="adminPassword" autocomplete="current-password" __gcruniqueid="1">
+    </fieldset>
+    <label class="show-password-row"><input type="checkbox" id="togglePasswordBtn"> Show password</label>
+    <label class="show-password-row"><input type="checkbox" id="rememberAdminBtn"> Remember me on this device</label>
+    <div class="actions"><button class="primary" id="passwordSubmit">Open Admin</button><button id="passwordCancel">Cancel</button></div>
+    <div id="passwordError" class="password-error"></div>
+  </div>
+
+  <div class="panel" id="adminPanel" style="display: none;">
+    <div class="panel-top">
+      <div>
+        <h2>Admin Panel</h2>
+        <div class="small-muted">Edit header, questions, options, correct answers, and background. Use ⚙️ for add/delete questions or sessions.</div>
+      </div>
+      <button id="closeAdmin">Close</button>
+    </div>
+
+    <div class="actions admin-actions" id="adminActionButtons">
+      <button class="primary icon-btn" id="headerBtn" data-action-key="headerBtn" title="Edit Header">🔨</button>
+      <button class="primary icon-btn" id="bgBtn" data-action-key="bgBtn" title="Background Manager">💻</button>
+      <button class="admin-gear" id="adminGearBtn" data-action-key="adminGearBtn" title="Options">⚙️</button>
+      <button class="primary icon-btn" id="securityBtn" data-action-key="securityBtn" title="Change Admin Password" aria-label="Change Admin Password">🔐</button>
+      <button class="primary icon-btn" id="smartMoveQuestionBtn" data-action-key="smartMoveQuestionBtn" type="button" title="Move selected question" aria-label="Move selected question">↕️</button>
+      <button class="danger" id="resetOriginalBtn" data-action-key="resetOriginalBtn">Reset to Original</button>
+      <button class="success" id="exportHtmlBtn" data-action-key="exportHtmlBtn">Export as HTML</button>
+    </div>
+    <div class="toolbar-hint"></div>
+
+    <div class="tool-box" id="securityBox">
+      <h3>Admin Security</h3>
+      <div class="small-muted">Change the admin password for this file. Remember it carefully.</div>
+      <label>Current password</label><input type="password" id="currentAdminPasswordInput" autocomplete="current-password">
+      <label>New password</label><input type="password" id="newAdminPasswordInput" autocomplete="new-password">
+      <label>Confirm new password</label><input type="password" id="confirmAdminPasswordInput" autocomplete="new-password">
+      <div class="icon-action-row"><button class="primary icon-action-btn" id="saveAdminPasswordBtn" type="button" title="Change Password" aria-label="Change Password">🔐</button><span class="small-muted">Change password</span></div>
+      <div class="small-muted" id="adminPasswordStatus"></div>
+    </div>
+
+    <div class="tool-box" id="moveQuestionBox">
+      <h3>Move Question</h3>
+      <div class="small-muted" id="smartMoveCurrentInfo">Select one or more questions, then choose where to move them.</div>
+
+      <label>Question selection</label>
+      <div class="tab-row">
+        <button class="tab-btn active" id="moveSingleModeBtn" type="button">Single selected</button>
+        <button class="tab-btn" id="moveMultiModeBtn" type="button">Multiple</button>
+        <button class="tab-btn" id="moveAllModeBtn" type="button">Select all in session</button>
+      </div>
+
+      <div id="moveMultiSelectArea" style="display:none">
+        <div class="actions" style="margin-top:6px">
+          <button id="moveSelectAllBtn" type="button">Select All</button>
+          <button id="moveClearAllBtn" type="button">Clear All</button>
+        </div>
+        <div class="checkbox-list" id="moveQuestionChecklist"></div>
+      </div>
+
+      <div class="move-grid">
+        <div>
+          <label>Move to session</label>
+          <select id="moveTargetSession"></select>
+        </div>
+        <div>
+          <label>Choose position</label>
+          <select id="moveTargetPosition"></select>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="primary" id="applySmartMoveBtn" type="button">Move Question</button>
+      </div>
+      <div class="small-muted" id="smartMoveStatus"></div>
+    </div>
+
+    <div class="tool-box" id="headerBox">
+      <h3>Edit Header</h3>
+      <label>Title</label><input id="headerTitleInput" __gcruniqueid="2">
+      <label>Subtitle</label><input id="headerSubtitleInput" __gcruniqueid="3">
+      <div class="actions"><button class="primary" id="saveHeaderBtn">Save Header</button></div>
+    </div>
+
+    <div class="tool-box" id="bgBox">
+      <h3>Background Manager</h3>
+      <label>Image URL</label><input id="bgImageInput" placeholder="Paste image link here" __gcruniqueid="4">
+      <label>Video URL</label><input id="bgVideoInput" placeholder="Paste direct video link here" __gcruniqueid="5">
+      <label>Upload video from device</label><input type="file" id="bgVideoUpload" accept="video/*">
+      <label>Overlay opacity</label>
+      <div class="slider-row"><input type="range" id="bgOpacityInput" min="0" max="1" step="0.05"><span id="bgOpacityLabel">0.5</span></div>
+      <div class="actions">
+        <button id="videoPlayBtn" type="button">⏸️ Pause</button>
+        <button id="videoMuteBtn" type="button">🔇 Silent</button>
+        <button class="danger" id="removeBackgroundBtn">Remove Background</button>
+      </div>
+      <div class="small-muted">Video loops automatically from beginning to end. Some browsers only allow autoplay when muted.</div>
+    </div>
+
+    <div class="grid">
+      <div>
+        <div class="search-box">
+          <label style="margin-top:0">Search questions</label>
+          <input id="questionSearchInput" placeholder="Search by keyword across all questions..." __gcruniqueid="6">
+          <div class="search-results" id="questionSearchResults"><div class="small-muted">Type a keyword to search all questions.</div></div>
+        </div>
+        <div class="small-muted" id="adminCount">163 questions, 5 sessions</div>
+        <div class="list-box" id="adminList"><div class="small-muted" style="font-weight: 900; margin: 8px 4px;">Session 1 (30)</div><button class="list-item active">1. Definition of cbc lab?</button><button class="list-item">2. Ex of sample used in cbc lab?</button><button class="list-item">3. Use of bc lab?</button><button class="list-item">4. Core bc tests?</button><button class="list-item">5. Specialized bc tests?</button><button class="list-item">6. Ex of core bc test?</button><button class="list-item">7. Ex of specialized bc test?</button><button class="list-item">8. Ex of DFTs?</button><button class="list-item">9. Type of lab personnel?</button><button class="list-item">10. Med lab personnel job?</button><button class="list-item">11. Scientific lab personnel job?</button><button class="list-item">12. Specimen collection info?</button><button class="list-item">13. How to get serum?</button><button class="list-item">14. How to get plasma?</button><button class="list-item">15. What is dangerous specimen?</button><button class="list-item">16. How to do with dangerous specimen?</button><button class="list-item">17. Sampling errors?</button><button class="list-item">18. Sampling errors?</button><button class="list-item">19. How to test urine?</button><button class="list-item">20. How to use strips?</button><button class="list-item">21. Range of strip urine test?</button><button class="list-item">22. Range of strip urine test?</button><button class="list-item">23. Range of strip urine test?</button><button class="list-item">24. Range of strip urine test?</button><button class="list-item">25. Strip disadvantage?</button><button class="list-item">26. Strip disadvantage?</button><button class="list-item">27. Glycosuria indicates?</button><button class="list-item">28. Renal glycosuria?</button><button class="list-item">29. Alimentary glycosuria?</button><button class="list-item">30. Bilirubinuria indicates?</button><div class="small-muted" style="font-weight: 900; margin: 8px 4px;">Session 2 (30)</div><button class="list-item">1. Urobilinogenuria indicates?</button><button class="list-item">2. Ketonuria indicates?</button><button class="list-item">3. Urine pH indicates?</button><button class="list-item">4. USG indicates?</button><button class="list-item">5. Proteinuria indicates?</button><button class="list-item">6. Hematuria indicates?</button><button class="list-item">7. Nitrituria indicates?</button><button class="list-item">8. Leukocyturia indicates?</button><button class="list-item">9. Major liver Fn?</button><button class="list-item">10. Range of LFTs?</button><button class="list-item">11. Range of LFTs?</button><button class="list-item">12. Range of LFTs?</button><button class="list-item">13. Bil. Indicates?</button><button class="list-item">14. AT indicates?</button><button class="list-item">15. ALP indicates?</button><button class="list-item">16. GGT indicates?</button><button class="list-item">17. PP indicates?</button><button class="list-item">18. PT indicates?</button><button class="list-item">19. ALP indicates?</button><button class="list-item">20. ALP indicates?</button><button class="list-item">21. GGT indicates?</button><button class="list-item">22. GGT indicates?</button><button class="list-item">23. PP indicates?</button><button class="list-item">24. PP indicates?</button><button class="list-item">25. What is tumor?</button><button class="list-item">26. What is TM?</button><button class="list-item">27. Cells producing TM?</button><button class="list-item">28. Group of TM?</button><button class="list-item">29. Use of TM?</button><button class="list-item">30. Type of tumor Tx?</button><div class="small-muted" style="font-weight: 900; margin: 8px 4px;">Session 3 (30)</div><button class="list-item">1. Decreased TM indicates?</button><button class="list-item">2. Increased TM Indicates?</button><button class="list-item">3. Slow decreased TM indicates?</button><button class="list-item">4. Hepatoma TM?</button><button class="list-item">5. Choriocarcinoma TM?</button><button class="list-item">6. Ovarian TM?</button><button class="list-item">7. Prostate TM?</button><button class="list-item">8. Endocrine TM?</button><button class="list-item">9. Myeloma TM?</button><button class="list-item">10. Definition of HT?</button><button class="list-item">11. Cx of left untreated HT?</button><button class="list-item">12. Cx of left untreated HT?</button><button class="list-item">13. Definition of MHT?</button><button class="list-item">14. Cause of HT?</button><button class="list-item">15. Cause of HT?</button><button class="list-item">16. Cause of HT?</button><button class="list-item">17. What is 1o HT?</button><button class="list-item">18. What is 2o HT?</button><button class="list-item">19. Drugs used for HT Tx?</button><button class="list-item">20. Drugs used for HT Tx?</button><button class="list-item">21. Drugs used for HT Tx?</button><button class="list-item">22. Drugs used for HT Tx?</button><button class="list-item">23. MOA of ACEIs?</button><button class="list-item">24. MOA of ARBs?</button><button class="list-item">25. MOA of BBs?</button><button class="list-item">26. MOA of CCBs?</button><button class="list-item">27. MOA of diuretics?</button><button class="list-item">28. % Of diuretics are natriuresis?</button><button class="list-item">29. Normal BP?</button><button class="list-item">30. Optimal BP?</button><div class="small-muted" style="font-weight: 900; margin: 8px 4px;">Session 4 (30)</div><button class="list-item">1. Mild HT?</button><button class="list-item">2. Moderate HT?</button><button class="list-item">3. Sever HT?</button><button class="list-item">4. White coat HT?</button><button class="list-item">5. Fn of INS?</button><button class="list-item">6. Fn of INS?</button><button class="list-item">7. Fn of INS?</button><button class="list-item">8. Definition of DM?</button><button class="list-item">9. Definition of DM?</button><button class="list-item">10. Cause of 1o DM?</button><button class="list-item">11. Type of DM?</button><button class="list-item">12. The features of T1DM?</button><button class="list-item">13. The features of T2DM?</button><button class="list-item">14. LCx of DM?</button><button class="list-item">15. LCx of DM?</button><button class="list-item">16. How does INS control BGL?</button><button class="list-item">17. How does INS control BGL?</button><button class="list-item">18. How to delay the onset of DMCx?</button><button class="list-item">19. What to do for TGC?</button><button class="list-item">20. UA is produced from?</button><button class="list-item">21. Ways to form urate?</button><button class="list-item">22. Ways to excrete urate?</button><button class="list-item">23. Ways to excrete urate?</button><button class="list-item">24. Major way to excrete urate?</button><button class="list-item">25. Minor way to excrete urate?</button><button class="list-item">26. What is uricolysis?</button><button class="list-item">27. What is 1o HUA?</button><button class="list-item">28. What is 2o HUA?</button><button class="list-item">29. What is gout?</button><button class="list-item">30. What is chronic gout?</button><div class="small-muted" style="font-weight: 900; margin: 8px 4px;">Session 5 (43)</div><button class="list-item">1. What is pseudogout?</button><button class="list-item">2. Drugs used for gout Tx?</button><button class="list-item">3. MOA of AIDs?</button><button class="list-item">4. MOA of Allopurinol?</button><button class="list-item">5. MOA of Probenecid?</button><button class="list-item">6. Urate nephropathy?</button><button class="list-item">7. What is urate ARF?</button><button class="list-item">8. Definition of ARF?</button><button class="list-item">9. Definition of CRF?</button><button class="list-item">10. Etiology of ARF?</button><button class="list-item">11. What indicates LRFn?</button><button class="list-item">12. Dx of ARF?</button><button class="list-item">13. Ex of BCF in ARF?</button><button class="list-item">14. Pre-renal Mech?</button><button class="list-item">15. Post-renal Mech?</button><button class="list-item">16. Renal Mech?</button><button class="list-item">17. Pre-R factors?</button><button class="list-item">18. Post-R factors?</button><button class="list-item">19. Renal factors?</button><button class="list-item">20. Mx of ARF?</button><button class="list-item">21. Indication of HD?</button><button class="list-item">22. Life-threatening of ARF?</button><button class="list-item">23. Sex steroid hormone?</button><button class="list-item">24. Ex of SSH?</button><button class="list-item">25. What is fn of testes?</button><button class="list-item">26. What is the fn of T?</button><button class="list-item">27. MHoG results?</button><button class="list-item">28. M1o HoG?</button><button class="list-item">29. M2o HoG?</button><button class="list-item">30. Cause of M1o HoG?</button><button class="list-item">31. Cause of M2o HoG?</button><button class="list-item">32. E2 is responsible for?</button><button class="list-item">33. FSHD results?</button><button class="list-item">34. FSHD results?</button><button class="list-item">35. What, HPRL causes on 2 sexes?</button><button class="list-item">36. Early indication of HPRL woman?</button><button class="list-item">37. What are causes of HPRL?</button><button class="list-item">38. What to do for PTAx?</button><button class="list-item">39. Drug group use for PTTx?</button><button class="list-item">40. S/Sx for Infancy HoP?</button><button class="list-item">41. S/Sx for Rep.woman HoP?</button><button class="list-item">42. S/Sx for man HoP?</button><button class="list-item">43. S/Sx for elderly Pt HoP?</button></div>
+      </div>
+      <div id="adminEditor">
+        <label>Question text</label><textarea id="editQ" __gcruniqueid="7"></textarea>
+        <label>Answer options</label><div id="adminOptionRows"><div class="option-row"><input __gcruniqueid="37"><button type="button">Remove</button></div><div class="option-row"><input __gcruniqueid="38"><button type="button">Remove</button></div><div class="option-row"><input __gcruniqueid="39"><button type="button">Remove</button></div><div class="option-row"><input __gcruniqueid="40"><button type="button">Remove</button></div></div>
+        <button id="adminAddOptionBtn" type="button">+ Add option</button>
+        <label>Correct answer</label><select id="editAnswer" __gcruniqueid="8"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select>
+        <div class="small-muted" id="moveQuestionInfo"></div>
+        <div class="small-muted">Changes save instantly to localStorage.</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="overlay" id="optionsOverlay" style="display: none;">
+  <div class="panel" id="optionsPanel">
+    <div class="panel-top">
+      <div><h2>Options Panel</h2><div class="small-muted">Add/delete questions and sessions. All changes save instantly.</div></div>
+      <button id="closeOptions">Close</button>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="addQuestionPane">1. Add New Question</button>
+      <button class="tab" data-tab="deleteQuestionPane">2. Delete Question(s)</button>
+      <button class="tab" data-tab="addSessionPane">3. Add New Session</button>
+      <button class="tab" data-tab="deleteSessionPane">4. Delete a Session</button>
+    </div>
+
+    
+    <div class="tab-pane active" id="addQuestionPane">
+      <h3>Add New Question</h3>
+
+      <div class="tab-row">
+        <button class="tab-btn" id="singleAddTabBtn" type="button">Single Question</button>
+        <button class="tab-btn active" id="bulkQuestionTabBtn" type="button">Bulk Paste Questions</button>
+      </div>
+
+      <div id="singleAddPanel" class="add-tab-panel">
+        <label>Choose session</label><select id="newQuestionSession" __gcruniqueid="9"><option value="0">Session 1 (30)</option><option value="1">Session 2 (30)</option><option value="2">Session 3 (30)</option><option value="3">Session 4 (30)</option><option value="4">Session 5 (43)</option></select>
+        <label>Choose position</label><select id="newQuestionPosition" __gcruniqueid="10"><option value="beginning">Beginning</option><option value="after">After question X</option><option value="end">End of session</option></select>
+        <label>After question</label><select id="newQuestionAfter" __gcruniqueid="11" disabled=""><option value="0">1. Definition of cbc lab?</option><option value="1">2. Ex of sample used in cbc lab?</option><option value="2">3. Use of bc lab?</option><option value="3">4. Core bc tests?</option><option value="4">5. Specialized bc tests?</option><option value="5">6. Ex of core bc test?</option><option value="6">7. Ex of specialized bc test?</option><option value="7">8. Ex of DFTs?</option><option value="8">9. Type of lab personnel?</option><option value="9">10. Med lab personnel job?</option><option value="10">11. Scientific lab personnel job?</option><option value="11">12. Specimen collection info?</option><option value="12">13. How to get serum?</option><option value="13">14. How to get plasma?</option><option value="14">15. What is dangerous specimen?</option><option value="15">16. How to do with dangerous specimen?</option><option value="16">17. Sampling errors?</option><option value="17">18. Sampling errors?</option><option value="18">19. How to test urine?</option><option value="19">20. How to use strips?</option><option value="20">21. Range of strip urine test?</option><option value="21">22. Range of strip urine test?</option><option value="22">23. Range of strip urine test?</option><option value="23">24. Range of strip urine test?</option><option value="24">25. Strip disadvantage?</option><option value="25">26. Strip disadvantage?</option><option value="26">27. Glycosuria indicates?</option><option value="27">28. Renal glycosuria?</option><option value="28">29. Alimentary glycosuria?</option><option value="29">30. Bilirubinuria indicates?</option></select>
+        <label>Question text</label><textarea id="newQuestionText" __gcruniqueid="12"></textarea>
+
+        <label>Bulk Paste Options</label>
+        <textarea id="newBulkOptions" placeholder="A. Option one
+B. Option two
+C. Option three
+D. Option four" __gcruniqueid="13"></textarea>
+        <div class="actions"><button class="primary" id="splitNewBulkBtn" type="button">Split into fields ↓</button></div>
+
+        <label>Options</label><div id="newOptionRows"><div class="option-row"><input __gcruniqueid="25"><button type="button">Remove</button></div><div class="option-row"><input __gcruniqueid="26"><button type="button">Remove</button></div><div class="option-row"><input __gcruniqueid="27"><button type="button">Remove</button></div><div class="option-row"><input __gcruniqueid="28"><button type="button">Remove</button></div></div>
+        <button id="newAddOptionBtn" type="button">+ Add more options</button>
+        <label>Correct answer</label><select id="newCorrectAnswer" __gcruniqueid="14"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select>
+        <div class="actions"><button class="primary" id="saveNewQuestionBtn">Save New Question</button></div>
+      </div>
+
+      <div id="bulkQuestionPanel" class="add-tab-panel active">
+        <p class="small-muted">Flexible parser: accepts 1- / 1. / 1) / Question 1, options A- / A. / A) / A:, lowercase letters, optional Answer/Ans/Correct lines, blank-line separation, and different numbers of options.</p>
+
+        <label>Choose which session to add them all to</label>
+        <select id="bulkQuestionSession" __gcruniqueid="15"><option value="0">Session 1 (30)</option><option value="1">Session 2 (30)</option><option value="2">Session 3 (30)</option><option value="3">Session 4 (30)</option><option value="4">Session 5 (43)</option></select>
+
+        <label>Choose position</label>
+        <select id="bulkQuestionPosition" __gcruniqueid="16">
+          <option value="beginning">Beginning</option>
+          <option value="after">After question X</option>
+          <option value="end">End of session</option>
+        </select>
+        <label>After question</label>
+        <select id="bulkQuestionAfter" disabled></select>
+
+        <label>Bulk Paste Questions</label>
+        <textarea id="bulkQuestionsText" style="min-height:220px" placeholder="Question 1: What is...?
+A- Option
+B. Option
+C) Option
+D: Option
+
+2) Another question?
+a. Option
+b. Option
+c. Option" __gcruniqueid="17"></textarea>
+
+        <label>Bulk Paste Answer Key</label>
+        <textarea id="bulkAnswerKeyText" style="min-height:110px" placeholder="Flexible examples:
+1.a
+2.c
+3 - d
+4) E
+Q5 Answer B
+6: correct C"></textarea>
+        <div class="small-muted">Paste all correct answers here. It accepts flexible formats like 1.a, 1) A, 1 - A, 1: A, Q1 Answer A, or all answers on one line.</div>
+
+        <div class="actions">
+          <button class="primary" id="parseBulkQuestionsBtn" type="button">Parse &amp; Preview ↓</button>
+          <button id="applyBulkAnswerKeyBtn" type="button">Apply Answer Key</button>
+          <button class="primary" id="importBulkQuestionsBtn" type="button">Import All</button>
+        </div>
+
+        <div class="bulk-preview" id="bulkQuestionsPreview"><div class="bulk-ok">4/4 questions ready. Review each question and choose the correct answer.</div><div class="bulk-preview-item">
+      <label>Question 1</label>
+      <textarea class="bulk-preview-question" data-bulk-question="0" __gcruniqueid="29">Which cell type is predominant in chronic in&lt;amma=on?</textarea>
+
+      <div class="small-muted">A. Eosinophils<br>B. Neutrophils<br>C. Lymphocytes and macrophages<br>D. Basophils<br>E. Plasmacyte</div>
+
+      <label>Choose correct answer</label>
+      <select class="bulk-answer-select" data-bulk-index="0" __gcruniqueid="30">
+        <option value="0" selected="">A — Eosinophils</option><option value="1">B — Neutrophils</option><option value="2">C — Lymphocytes and macrophages</option><option value="3">D — Basophils</option><option value="4">E — Plasmacyte</option>
+      </select>
+
+      <div class="bulk-ok">Ready</div>
+    </div><div class="bulk-preview-item">
+      <label>Question 2</label>
+      <textarea class="bulk-preview-question" data-bulk-question="1" __gcruniqueid="31">Which cell type is predominant in acute in&lt;amma=on?</textarea>
+
+      <div class="small-muted">A. Fibrosis<br>B. Granuloma forma=on<br>C. Neutrophils<br>D. Langhans giant cells<br>E. Basophils</div>
+
+      <label>Choose correct answer</label>
+      <select class="bulk-answer-select" data-bulk-index="1" __gcruniqueid="32">
+        <option value="0" selected="">A — Fibrosis</option><option value="1">B — Granuloma forma=on</option><option value="2">C — Neutrophils</option><option value="3">D — Langhans giant cells</option><option value="4">E — Basophils</option>
+      </select>
+
+      <div class="bulk-ok">Ready</div>
+    </div><div class="bulk-preview-item">
+      <label>Question 3</label>
+      <textarea class="bulk-preview-question" data-bulk-question="2" __gcruniqueid="33">Which of the following is a histological sign of chronic granulomatous in&lt;amma=on?</textarea>
+
+      <div class="small-muted">A. Edema<br>B. Fibrin deposi=on<br>C. Caseous necrosis<br>D. Hyperplasia of goblet cells<br>E. Granula=on</div>
+
+      <label>Choose correct answer</label>
+      <select class="bulk-answer-select" data-bulk-index="2" __gcruniqueid="34">
+        <option value="0" selected="">A — Edema</option><option value="1">B — Fibrin deposi=on</option><option value="2">C — Caseous necrosis</option><option value="3">D — Hyperplasia of goblet cells</option><option value="4">E — Granula=on</option>
+      </select>
+
+      <div class="bulk-ok">Ready</div>
+    </div><div class="bulk-preview-item">
+      <label>Question 4</label>
+      <textarea class="bulk-preview-question" data-bulk-question="3" __gcruniqueid="35">Which of the following mediators is mainly responsible for vasodila=on in acute in&lt;amma=on?</textarea>
+
+      <div class="small-muted">A. Interleukin-1<br>B. Tumor necrosis factor-alpha<br>C. Histamine<br>D. Interferon-gamma<br>E. Interleukin-1 and histamine</div>
+
+      <label>Choose correct answer</label>
+      <select class="bulk-answer-select" data-bulk-index="3" __gcruniqueid="36">
+        <option value="0" selected="">A — Interleukin-1</option><option value="1">B — Tumor necrosis factor-alpha</option><option value="2">C — Histamine</option><option value="3">D — Interferon-gamma</option><option value="4">E — Interleukin-1 and histamine</option>
+      </select>
+
+      <div class="bulk-ok">Ready</div>
+    </div></div>
+      </div>
+    </div>
+
+<div class="tab-pane" id="deleteQuestionPane">
+      <h3>Delete Question(s)</h3>
+      <label>Filter by session</label><select id="deleteQuestionFilter" __gcruniqueid="18"><option value="all">All sessions</option><option value="0">Session 1 (30)</option><option value="1">Session 2 (30)</option><option value="2">Session 3 (30)</option><option value="3">Session 4 (30)</option><option value="4">Session 5 (43)</option></select>
+      <div class="checkbox-list" id="deleteQuestionList"><label class="check-row"><input type="checkbox" data-key="0:0"><span>Session 1 Q1: Definition of cbc lab?</span></label><label class="check-row"><input type="checkbox" data-key="0:1"><span>Session 1 Q2: Ex of sample used in cbc lab?</span></label><label class="check-row"><input type="checkbox" data-key="0:2"><span>Session 1 Q3: Use of bc lab?</span></label><label class="check-row"><input type="checkbox" data-key="0:3"><span>Session 1 Q4: Core bc tests?</span></label><label class="check-row"><input type="checkbox" data-key="0:4"><span>Session 1 Q5: Specialized bc tests?</span></label><label class="check-row"><input type="checkbox" data-key="0:5"><span>Session 1 Q6: Ex of core bc test?</span></label><label class="check-row"><input type="checkbox" data-key="0:6"><span>Session 1 Q7: Ex of specialized bc test?</span></label><label class="check-row"><input type="checkbox" data-key="0:7"><span>Session 1 Q8: Ex of DFTs?</span></label><label class="check-row"><input type="checkbox" data-key="0:8"><span>Session 1 Q9: Type of lab personnel?</span></label><label class="check-row"><input type="checkbox" data-key="0:9"><span>Session 1 Q10: Med lab personnel job?</span></label><label class="check-row"><input type="checkbox" data-key="0:10"><span>Session 1 Q11: Scientific lab personnel job?</span></label><label class="check-row"><input type="checkbox" data-key="0:11"><span>Session 1 Q12: Specimen collection info?</span></label><label class="check-row"><input type="checkbox" data-key="0:12"><span>Session 1 Q13: How to get serum?</span></label><label class="check-row"><input type="checkbox" data-key="0:13"><span>Session 1 Q14: How to get plasma?</span></label><label class="check-row"><input type="checkbox" data-key="0:14"><span>Session 1 Q15: What is dangerous specimen?</span></label><label class="check-row"><input type="checkbox" data-key="0:15"><span>Session 1 Q16: How to do with dangerous specimen?</span></label><label class="check-row"><input type="checkbox" data-key="0:16"><span>Session 1 Q17: Sampling errors?</span></label><label class="check-row"><input type="checkbox" data-key="0:17"><span>Session 1 Q18: Sampling errors?</span></label><label class="check-row"><input type="checkbox" data-key="0:18"><span>Session 1 Q19: How to test urine?</span></label><label class="check-row"><input type="checkbox" data-key="0:19"><span>Session 1 Q20: How to use strips?</span></label><label class="check-row"><input type="checkbox" data-key="0:20"><span>Session 1 Q21: Range of strip urine test?</span></label><label class="check-row"><input type="checkbox" data-key="0:21"><span>Session 1 Q22: Range of strip urine test?</span></label><label class="check-row"><input type="checkbox" data-key="0:22"><span>Session 1 Q23: Range of strip urine test?</span></label><label class="check-row"><input type="checkbox" data-key="0:23"><span>Session 1 Q24: Range of strip urine test?</span></label><label class="check-row"><input type="checkbox" data-key="0:24"><span>Session 1 Q25: Strip disadvantage?</span></label><label class="check-row"><input type="checkbox" data-key="0:25"><span>Session 1 Q26: Strip disadvantage?</span></label><label class="check-row"><input type="checkbox" data-key="0:26"><span>Session 1 Q27: Glycosuria indicates?</span></label><label class="check-row"><input type="checkbox" data-key="0:27"><span>Session 1 Q28: Renal glycosuria?</span></label><label class="check-row"><input type="checkbox" data-key="0:28"><span>Session 1 Q29: Alimentary glycosuria?</span></label><label class="check-row"><input type="checkbox" data-key="0:29"><span>Session 1 Q30: Bilirubinuria indicates?</span></label><label class="check-row"><input type="checkbox" data-key="1:0"><span>Session 2 Q1: Urobilinogenuria indicates?</span></label><label class="check-row"><input type="checkbox" data-key="1:1"><span>Session 2 Q2: Ketonuria indicates?</span></label><label class="check-row"><input type="checkbox" data-key="1:2"><span>Session 2 Q3: Urine pH indicates?</span></label><label class="check-row"><input type="checkbox" data-key="1:3"><span>Session 2 Q4: USG indicates?</span></label><label class="check-row"><input type="checkbox" data-key="1:4"><span>Session 2 Q5: Proteinuria indicates?</span></label><label class="check-row"><input type="checkbox" data-key="1:5"><span>Session 2 Q6: Hematuria indicates?</span></label><label class="check-row"><input type="checkbox" data-key="1:6"><span>Session 2 Q7: Nitrituria indicates?</span></label><label class="check-row"><input type="checkbox" data-key="1:7"><span>Session 2 Q8: Leukocyturia indicates?</span></label><label class="check-row"><input type="checkbox" data-key="1:8"><span>Session 2 Q9: Major liver Fn?</span></label><label class="check-row"><input type="checkbox" data-key="1:9"><span>Session 2 Q10: Range of LFTs?</span></label><label class="check-row"><input type="checkbox" data-key="1:10"><span>Session 2 Q11: Range of LFTs?</span></label><label class="check-row"><input type="checkbox" data-key="1:11"><span>Session 2 Q12: Range of LFTs?</span></label><label class="check-row"><input type="checkbox" data-key="1:12"><span>Session 2 Q13: Bil. Indicates?</span></label><label class="check-row"><input type="checkbox" data-key="1:13"><span>Session 2 Q14: AT indicates?</span></label><label class="check-row"><input type="checkbox" data-key="1:14"><span>Session 2 Q15: ALP indicates?</span></label><label class="check-row"><input type="checkbox" data-key="1:15"><span>Session 2 Q16: GGT indicates?</span></label><label class="check-row"><input type="checkbox" data-key="1:16"><span>Session 2 Q17: PP indicates?</span></label><label class="check-row"><input type="checkbox" data-key="1:17"><span>Session 2 Q18: PT indicates?</span></label><label class="check-row"><input type="checkbox" data-key="1:18"><span>Session 2 Q19: ALP indicates?</span></label><label class="check-row"><input type="checkbox" data-key="1:19"><span>Session 2 Q20: ALP indicates?</span></label><label class="check-row"><input type="checkbox" data-key="1:20"><span>Session 2 Q21: GGT indicates?</span></label><label class="check-row"><input type="checkbox" data-key="1:21"><span>Session 2 Q22: GGT indicates?</span></label><label class="check-row"><input type="checkbox" data-key="1:22"><span>Session 2 Q23: PP indicates?</span></label><label class="check-row"><input type="checkbox" data-key="1:23"><span>Session 2 Q24: PP indicates?</span></label><label class="check-row"><input type="checkbox" data-key="1:24"><span>Session 2 Q25: What is tumor?</span></label><label class="check-row"><input type="checkbox" data-key="1:25"><span>Session 2 Q26: What is TM?</span></label><label class="check-row"><input type="checkbox" data-key="1:26"><span>Session 2 Q27: Cells producing TM?</span></label><label class="check-row"><input type="checkbox" data-key="1:27"><span>Session 2 Q28: Group of TM?</span></label><label class="check-row"><input type="checkbox" data-key="1:28"><span>Session 2 Q29: Use of TM?</span></label><label class="check-row"><input type="checkbox" data-key="1:29"><span>Session 2 Q30: Type of tumor Tx?</span></label><label class="check-row"><input type="checkbox" data-key="2:0"><span>Session 3 Q1: Decreased TM indicates?</span></label><label class="check-row"><input type="checkbox" data-key="2:1"><span>Session 3 Q2: Increased TM Indicates?</span></label><label class="check-row"><input type="checkbox" data-key="2:2"><span>Session 3 Q3: Slow decreased TM indicates?</span></label><label class="check-row"><input type="checkbox" data-key="2:3"><span>Session 3 Q4: Hepatoma TM?</span></label><label class="check-row"><input type="checkbox" data-key="2:4"><span>Session 3 Q5: Choriocarcinoma TM?</span></label><label class="check-row"><input type="checkbox" data-key="2:5"><span>Session 3 Q6: Ovarian TM?</span></label><label class="check-row"><input type="checkbox" data-key="2:6"><span>Session 3 Q7: Prostate TM?</span></label><label class="check-row"><input type="checkbox" data-key="2:7"><span>Session 3 Q8: Endocrine TM?</span></label><label class="check-row"><input type="checkbox" data-key="2:8"><span>Session 3 Q9: Myeloma TM?</span></label><label class="check-row"><input type="checkbox" data-key="2:9"><span>Session 3 Q10: Definition of HT?</span></label><label class="check-row"><input type="checkbox" data-key="2:10"><span>Session 3 Q11: Cx of left untreated HT?</span></label><label class="check-row"><input type="checkbox" data-key="2:11"><span>Session 3 Q12: Cx of left untreated HT?</span></label><label class="check-row"><input type="checkbox" data-key="2:12"><span>Session 3 Q13: Definition of MHT?</span></label><label class="check-row"><input type="checkbox" data-key="2:13"><span>Session 3 Q14: Cause of HT?</span></label><label class="check-row"><input type="checkbox" data-key="2:14"><span>Session 3 Q15: Cause of HT?</span></label><label class="check-row"><input type="checkbox" data-key="2:15"><span>Session 3 Q16: Cause of HT?</span></label><label class="check-row"><input type="checkbox" data-key="2:16"><span>Session 3 Q17: What is 1o HT?</span></label><label class="check-row"><input type="checkbox" data-key="2:17"><span>Session 3 Q18: What is 2o HT?</span></label><label class="check-row"><input type="checkbox" data-key="2:18"><span>Session 3 Q19: Drugs used for HT Tx?</span></label><label class="check-row"><input type="checkbox" data-key="2:19"><span>Session 3 Q20: Drugs used for HT Tx?</span></label><label class="check-row"><input type="checkbox" data-key="2:20"><span>Session 3 Q21: Drugs used for HT Tx?</span></label><label class="check-row"><input type="checkbox" data-key="2:21"><span>Session 3 Q22: Drugs used for HT Tx?</span></label><label class="check-row"><input type="checkbox" data-key="2:22"><span>Session 3 Q23: MOA of ACEIs?</span></label><label class="check-row"><input type="checkbox" data-key="2:23"><span>Session 3 Q24: MOA of ARBs?</span></label><label class="check-row"><input type="checkbox" data-key="2:24"><span>Session 3 Q25: MOA of BBs?</span></label><label class="check-row"><input type="checkbox" data-key="2:25"><span>Session 3 Q26: MOA of CCBs?</span></label><label class="check-row"><input type="checkbox" data-key="2:26"><span>Session 3 Q27: MOA of diuretics?</span></label><label class="check-row"><input type="checkbox" data-key="2:27"><span>Session 3 Q28: % Of diuretics are natriuresis?</span></label><label class="check-row"><input type="checkbox" data-key="2:28"><span>Session 3 Q29: Normal BP?</span></label><label class="check-row"><input type="checkbox" data-key="2:29"><span>Session 3 Q30: Optimal BP?</span></label><label class="check-row"><input type="checkbox" data-key="3:0"><span>Session 4 Q1: Mild HT?</span></label><label class="check-row"><input type="checkbox" data-key="3:1"><span>Session 4 Q2: Moderate HT?</span></label><label class="check-row"><input type="checkbox" data-key="3:2"><span>Session 4 Q3: Sever HT?</span></label><label class="check-row"><input type="checkbox" data-key="3:3"><span>Session 4 Q4: White coat HT?</span></label><label class="check-row"><input type="checkbox" data-key="3:4"><span>Session 4 Q5: Fn of INS?</span></label><label class="check-row"><input type="checkbox" data-key="3:5"><span>Session 4 Q6: Fn of INS?</span></label><label class="check-row"><input type="checkbox" data-key="3:6"><span>Session 4 Q7: Fn of INS?</span></label><label class="check-row"><input type="checkbox" data-key="3:7"><span>Session 4 Q8: Definition of DM?</span></label><label class="check-row"><input type="checkbox" data-key="3:8"><span>Session 4 Q9: Definition of DM?</span></label><label class="check-row"><input type="checkbox" data-key="3:9"><span>Session 4 Q10: Cause of 1o DM?</span></label><label class="check-row"><input type="checkbox" data-key="3:10"><span>Session 4 Q11: Type of DM?</span></label><label class="check-row"><input type="checkbox" data-key="3:11"><span>Session 4 Q12: The features of T1DM?</span></label><label class="check-row"><input type="checkbox" data-key="3:12"><span>Session 4 Q13: The features of T2DM?</span></label><label class="check-row"><input type="checkbox" data-key="3:13"><span>Session 4 Q14: LCx of DM?</span></label><label class="check-row"><input type="checkbox" data-key="3:14"><span>Session 4 Q15: LCx of DM?</span></label><label class="check-row"><input type="checkbox" data-key="3:15"><span>Session 4 Q16: How does INS control BGL?</span></label><label class="check-row"><input type="checkbox" data-key="3:16"><span>Session 4 Q17: How does INS control BGL?</span></label><label class="check-row"><input type="checkbox" data-key="3:17"><span>Session 4 Q18: How to delay the onset of DMCx?</span></label><label class="check-row"><input type="checkbox" data-key="3:18"><span>Session 4 Q19: What to do for TGC?</span></label><label class="check-row"><input type="checkbox" data-key="3:19"><span>Session 4 Q20: UA is produced from?</span></label><label class="check-row"><input type="checkbox" data-key="3:20"><span>Session 4 Q21: Ways to form urate?</span></label><label class="check-row"><input type="checkbox" data-key="3:21"><span>Session 4 Q22: Ways to excrete urate?</span></label><label class="check-row"><input type="checkbox" data-key="3:22"><span>Session 4 Q23: Ways to excrete urate?</span></label><label class="check-row"><input type="checkbox" data-key="3:23"><span>Session 4 Q24: Major way to excrete urate?</span></label><label class="check-row"><input type="checkbox" data-key="3:24"><span>Session 4 Q25: Minor way to excrete urate?</span></label><label class="check-row"><input type="checkbox" data-key="3:25"><span>Session 4 Q26: What is uricolysis?</span></label><label class="check-row"><input type="checkbox" data-key="3:26"><span>Session 4 Q27: What is 1o HUA?</span></label><label class="check-row"><input type="checkbox" data-key="3:27"><span>Session 4 Q28: What is 2o HUA?</span></label><label class="check-row"><input type="checkbox" data-key="3:28"><span>Session 4 Q29: What is gout?</span></label><label class="check-row"><input type="checkbox" data-key="3:29"><span>Session 4 Q30: What is chronic gout?</span></label><label class="check-row"><input type="checkbox" data-key="4:0"><span>Session 5 Q1: What is pseudogout?</span></label><label class="check-row"><input type="checkbox" data-key="4:1"><span>Session 5 Q2: Drugs used for gout Tx?</span></label><label class="check-row"><input type="checkbox" data-key="4:2"><span>Session 5 Q3: MOA of AIDs?</span></label><label class="check-row"><input type="checkbox" data-key="4:3"><span>Session 5 Q4: MOA of Allopurinol?</span></label><label class="check-row"><input type="checkbox" data-key="4:4"><span>Session 5 Q5: MOA of Probenecid?</span></label><label class="check-row"><input type="checkbox" data-key="4:5"><span>Session 5 Q6: Urate nephropathy?</span></label><label class="check-row"><input type="checkbox" data-key="4:6"><span>Session 5 Q7: What is urate ARF?</span></label><label class="check-row"><input type="checkbox" data-key="4:7"><span>Session 5 Q8: Definition of ARF?</span></label><label class="check-row"><input type="checkbox" data-key="4:8"><span>Session 5 Q9: Definition of CRF?</span></label><label class="check-row"><input type="checkbox" data-key="4:9"><span>Session 5 Q10: Etiology of ARF?</span></label><label class="check-row"><input type="checkbox" data-key="4:10"><span>Session 5 Q11: What indicates LRFn?</span></label><label class="check-row"><input type="checkbox" data-key="4:11"><span>Session 5 Q12: Dx of ARF?</span></label><label class="check-row"><input type="checkbox" data-key="4:12"><span>Session 5 Q13: Ex of BCF in ARF?</span></label><label class="check-row"><input type="checkbox" data-key="4:13"><span>Session 5 Q14: Pre-renal Mech?</span></label><label class="check-row"><input type="checkbox" data-key="4:14"><span>Session 5 Q15: Post-renal Mech?</span></label><label class="check-row"><input type="checkbox" data-key="4:15"><span>Session 5 Q16: Renal Mech?</span></label><label class="check-row"><input type="checkbox" data-key="4:16"><span>Session 5 Q17: Pre-R factors?</span></label><label class="check-row"><input type="checkbox" data-key="4:17"><span>Session 5 Q18: Post-R factors?</span></label><label class="check-row"><input type="checkbox" data-key="4:18"><span>Session 5 Q19: Renal factors?</span></label><label class="check-row"><input type="checkbox" data-key="4:19"><span>Session 5 Q20: Mx of ARF?</span></label><label class="check-row"><input type="checkbox" data-key="4:20"><span>Session 5 Q21: Indication of HD?</span></label><label class="check-row"><input type="checkbox" data-key="4:21"><span>Session 5 Q22: Life-threatening of ARF?</span></label><label class="check-row"><input type="checkbox" data-key="4:22"><span>Session 5 Q23: Sex steroid hormone?</span></label><label class="check-row"><input type="checkbox" data-key="4:23"><span>Session 5 Q24: Ex of SSH?</span></label><label class="check-row"><input type="checkbox" data-key="4:24"><span>Session 5 Q25: What is fn of testes?</span></label><label class="check-row"><input type="checkbox" data-key="4:25"><span>Session 5 Q26: What is the fn of T?</span></label><label class="check-row"><input type="checkbox" data-key="4:26"><span>Session 5 Q27: MHoG results?</span></label><label class="check-row"><input type="checkbox" data-key="4:27"><span>Session 5 Q28: M1o HoG?</span></label><label class="check-row"><input type="checkbox" data-key="4:28"><span>Session 5 Q29: M2o HoG?</span></label><label class="check-row"><input type="checkbox" data-key="4:29"><span>Session 5 Q30: Cause of M1o HoG?</span></label><label class="check-row"><input type="checkbox" data-key="4:30"><span>Session 5 Q31: Cause of M2o HoG?</span></label><label class="check-row"><input type="checkbox" data-key="4:31"><span>Session 5 Q32: E2 is responsible for?</span></label><label class="check-row"><input type="checkbox" data-key="4:32"><span>Session 5 Q33: FSHD results?</span></label><label class="check-row"><input type="checkbox" data-key="4:33"><span>Session 5 Q34: FSHD results?</span></label><label class="check-row"><input type="checkbox" data-key="4:34"><span>Session 5 Q35: What, HPRL causes on 2 sexes?</span></label><label class="check-row"><input type="checkbox" data-key="4:35"><span>Session 5 Q36: Early indication of HPRL woman?</span></label><label class="check-row"><input type="checkbox" data-key="4:36"><span>Session 5 Q37: What are causes of HPRL?</span></label><label class="check-row"><input type="checkbox" data-key="4:37"><span>Session 5 Q38: What to do for PTAx?</span></label><label class="check-row"><input type="checkbox" data-key="4:38"><span>Session 5 Q39: Drug group use for PTTx?</span></label><label class="check-row"><input type="checkbox" data-key="4:39"><span>Session 5 Q40: S/Sx for Infancy HoP?</span></label><label class="check-row"><input type="checkbox" data-key="4:40"><span>Session 5 Q41: S/Sx for Rep.woman HoP?</span></label><label class="check-row"><input type="checkbox" data-key="4:41"><span>Session 5 Q42: S/Sx for man HoP?</span></label><label class="check-row"><input type="checkbox" data-key="4:42"><span>Session 5 Q43: S/Sx for elderly Pt HoP?</span></label></div>
+      <div class="small-muted" id="deleteSelectedInfo">0 selected</div>
+      <div class="actions"><button id="selectVisibleQuestionsBtn" type="button">Select all visible</button><button id="clearSelectedQuestionsBtn" type="button">Clear selected</button><button class="danger" id="deleteSelectedQuestionsBtn">Delete Selected</button></div>
+    </div>
+
+    <div class="tab-pane" id="addSessionPane">
+      <h3>Add New Session</h3>
+      <label>Session name/number</label><input id="newSessionName" placeholder="Session 6" __gcruniqueid="19">
+      <div class="actions"><button class="primary" id="addSessionBtn">Add New Session</button></div>
+    </div>
+
+    <div class="tab-pane" id="deleteSessionPane">
+      <h3>Delete a Session</h3>
+      <label>Pick session</label><select id="deleteSessionSelect" __gcruniqueid="20"><option value="0">Session 1 (30)</option><option value="1">Session 2 (30)</option><option value="2">Session 3 (30)</option><option value="3">Session 4 (30)</option><option value="4">Session 5 (43)</option></select>
+      <div class="small-muted" id="deleteSessionWarning">This will delete all 30 questions in this session.</div>
+      <div class="actions"><button class="danger" id="deleteSessionBtn">Delete This Session</button></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const ADMIN_PASSWORD = "220911";
+const STORAGE_KEY = "norton_surgical_pathology_1_163_flexible_bulk_final_v1";
+const ORIGINAL_HEADER = {
+  "title": "Norton University",
+  "subtitle": "Surgical Pathology 1 — Prof. CHEA KIM LONG"
+};
+const ORIGINAL_BACKGROUND = {
+  "imageUrl": "",
+  "videoUrl": "",
+  "uploadedVideoData": "",
+  "overlayOpacity": 0.5,
+  "muted": true,
+  "playing": true
+};
+const ORIGINAL_BUTTON_LAYOUT = {
+  "adminActionOrder": ["headerBtn", "bgBtn", "adminGearBtn", "securityBtn", "smartMoveQuestionBtn", "resetOriginalBtn", "exportHtmlBtn"],
+  "adminButtonPositions": {}
+};
+const ORIGINAL_SESSION_SIZES = [30,30,30,30,43];
+const ORIGINAL_QUESTIONS = [
+  {
+    "q": "Definition of cbc lab?",
+    "options": [
+      "A. Histology lab",
+      "B. Radiology lab",
+      "C. Virology lab",
+      "D. Brand of Med. lab"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "Ex of sample used in cbc lab?",
+    "options": [
+      "A. Blood, urine",
+      "B. CSF",
+      "C. Gastric aspirate",
+      "D. All of these"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "Use of bc lab?",
+    "options": [
+      "A. Dx",
+      "B. MT",
+      "C. Px, SD",
+      "D. All of these"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "Core bc tests?",
+    "options": [
+      "A. Infreq. tests",
+      "B. Freq. tests",
+      "C. Rare tests",
+      "D. Any lab tests"
+    ],
+    "answer": 1
+  },
+  {
+    "q": "Specialized bc tests?",
+    "options": [
+      "A. Any lab tests",
+      "B. Freq tests",
+      "C. Infreq tests",
+      "D. Common tests"
+    ],
+    "answer": 2
+  },
+  {
+    "q": "Ex of core bc test?",
+    "options": [
+      "A. Vitamins",
+      "B. Specific proteins",
+      "C. Na, K, urea",
+      "D. Lipoproteins"
+    ],
+    "answer": 2
+  },
+  {
+    "q": "Ex of specialized bc test?",
+    "options": [
+      "A. DNA analysis",
+      "B. Glucose",
+      "C. Amylase",
+      "D. Calcium"
+    ],
+    "answer": 0
+  },
+  {
+    "q": "Ex of DFTs?",
+    "options": [
+      "A. Plasma K test",
+      "B. GTT",
+      "C. Urine glucose test",
+      "D. Urine protein test"
+    ],
+    "answer": 1
+  },
+  {
+    "q": "Type of lab personnel?",
+    "options": [
+      "A. Marketing",
+      "B. Management",
+      "C. Med, scientific",
+      "D. Logistic"
+    ],
+    "answer": 2
+  },
+  {
+    "q": "Med lab personnel job?",
+    "options": [
+      "A. Analysis",
+      "B. Management",
+      "C. Marketing",
+      "D. Consultation"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "Scientific lab personnel job?",
+    "options": [
+      "A. Analysis",
+      "B. Consultation",
+      "C. Marketing",
+      "D. Management"
+    ],
+    "answer": 0
+  },
+  {
+    "q": "Specimen collection info?",
+    "options": [
+      "A. Correct specimen",
+      "B. Rq form complete",
+      "C. Quick result return",
+      "D. All of these"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "How to get serum?",
+    "options": [
+      "A. Blood + PT + Cent.",
+      "B. Blood + ACT + Cent",
+      "C. Blood + PT + Sed",
+      "D. Blood + ACT + Sed"
+    ],
+    "answer": 0
+  },
+  {
+    "q": "How to get plasma?",
+    "options": [
+      "A. Blood + PT + Cent.",
+      "B. Blood + ACT + Cent",
+      "C. Blood + PT + Sed",
+      "D. Blood + ACT + Sed"
+    ],
+    "answer": 1
+  },
+  {
+    "q": "What is dangerous specimen?",
+    "options": [
+      "A. Any lab specimen",
+      "B. Simple specimen",
+      "C. Routine specimen",
+      "D. Dangerous infected specimen"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "How to do with dangerous specimen?",
+    "options": [
+      "A. Note on the container",
+      "B. Note on the rq form",
+      "C. Use YDSS",
+      "D. Call to notify"
+    ],
+    "answer": 2
+  },
+  {
+    "q": "Sampling errors?",
+    "options": [
+      "A. Technical error",
+      "B. Time error",
+      "C. Incorrect container",
+      "D. All of these"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "Sampling errors?",
+    "options": [
+      "A. Time error",
+      "B. Incorrect storage",
+      "C. Incorrect container",
+      "D. All of these"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "How to test urine?",
+    "options": [
+      "A. Fresh urine",
+      "B. Clean dry container",
+      "C. Dipstick",
+      "D. All of these"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "How to use strips?",
+    "options": [
+      "A. Immerse",
+      "B. Remove excess urine",
+      "C. Fixed length of time",
+      "D. All of these"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "Range of strip urine test?",
+    "options": [
+      "A. Glu, Bil, UBG",
+      "B. DNA, RNA",
+      "C. Hormone",
+      "D. Enzyme"
+    ],
+    "answer": 0
+  },
+  {
+    "q": "Range of strip urine test?",
+    "options": [
+      "A. Hormone",
+      "B. Enzyme",
+      "C. Fat, oil",
+      "D. Ketone, pH, protein"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "Range of strip urine test?",
+    "options": [
+      "A. DNA, RNA",
+      "B. Blood, nitrite",
+      "C. Lipid, oil",
+      "D. Vitamin"
+    ],
+    "answer": 1
+  },
+  {
+    "q": "Range of strip urine test?",
+    "options": [
+      "A. Vitamin",
+      "B. Histamine",
+      "C. Prostaglandin",
+      "D. SG, Leu, Bil."
+    ],
+    "answer": 3
+  },
+  {
+    "q": "Strip disadvantage?",
+    "options": [
+      "A. Read too quick",
+      "B. Left too long",
+      "C. Wrong storage",
+      "D. All of these"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "Strip disadvantage?",
+    "options": [
+      "A. Read too quick",
+      "B. Left too long",
+      "C. Past expiry date",
+      "D. All of these"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "Glycosuria indicates?",
+    "options": [
+      "A. DM",
+      "B. Jaundice",
+      "C. AKA, DKA",
+      "D. RTA, DKA"
+    ],
+    "answer": 0
+  },
+  {
+    "q": "Renal glycosuria?",
+    "options": [
+      "A. Glycosuria",
+      "B. In pregnancy",
+      "C. Normal GM",
+      "D. All of these"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "Alimentary glycosuria?",
+    "options": [
+      "A. Glycosuria",
+      "B. Just after meal",
+      "C. Normal GM",
+      "D. All of these"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "Bilirubinuria indicates?",
+    "options": [
+      "A. DM",
+      "B. Jaundice",
+      "C. AKA, DKA",
+      "D. RTA, DKA"
+    ],
+    "answer": 1
+  },
+  {
+    "q": "Urobilinogenuria indicates?",
+    "options": [
+      "A. Jaundice",
+      "B. AKA, DKA",
+      "C. RTA, DKA",
+      "D. Hemolysis"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "Ketonuria indicates?",
+    "options": [
+      "A. Jaundice",
+      "B. AKA, DKA",
+      "C. UTI",
+      "D. Hemolysis"
+    ],
+    "answer": 1
+  },
+  {
+    "q": "Urine pH indicates?",
+    "options": [
+      "A. DM",
+      "B. Jaundice",
+      "C. UTI",
+      "D. RTA, DKA"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "USG indicates?",
+    "options": [
+      "A. DM",
+      "B. Jaundice",
+      "C. Urine conc.",
+      "D. RTA, DKA"
+    ],
+    "answer": 2
+  },
+  {
+    "q": "Proteinuria indicates?",
+    "options": [
+      "A. RF",
+      "B. AKA, DKA",
+      "C. UTI",
+      "D. Hemolysis"
+    ],
+    "answer": 0
+  },
+  {
+    "q": "Hematuria indicates?",
+    "options": [
+      "A. DM",
+      "B. UTI",
+      "C. Jaundice",
+      "D. AKA, DKA"
+    ],
+    "answer": 1
+  },
+  {
+    "q": "Nitrituria indicates?",
+    "options": [
+      "A. Jaundice",
+      "B. Urine conc.",
+      "C. UTI",
+      "D. DM"
+    ],
+    "answer": 2
+  },
+  {
+    "q": "Leukocyturia indicates?",
+    "options": [
+      "A. UTI, acute inflammation",
+      "B. Urine conc.",
+      "C. RTA, DKA",
+      "D. Hemolysis"
+    ],
+    "answer": 0
+  },
+  {
+    "q": "Major liver Fn?",
+    "options": [
+      "A. Homeostasis",
+      "B. Mtb pathway",
+      "C. RES, detoxify",
+      "D. All of these"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "Range of LFTs?",
+    "options": [
+      "A. Bil, AT",
+      "B. ALP, GGT",
+      "C. PP, PT",
+      "D. All of these"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "Range of LFTs?",
+    "options": [
+      "A. Bil, AT, PP",
+      "B. UBG, urea",
+      "C. Ketone, pH",
+      "D. All of these"
+    ],
+    "answer": 0
+  },
+  {
+    "q": "Range of LFTs?",
+    "options": [
+      "A. SG, DNA",
+      "B. Glu, Leu",
+      "C. ALP, GGT, PT",
+      "D. All of these"
+    ],
+    "answer": 2
+  },
+  {
+    "q": "Bil. Indicates?",
+    "options": [
+      "A. Jaundice",
+      "B. ALD",
+      "C. Drugs",
+      "D. Liver tumor"
+    ],
+    "answer": 0
+  },
+  {
+    "q": "AT indicates?",
+    "options": [
+      "A. Jaundice",
+      "B. ALD",
+      "C. Drugs",
+      "D. Liver tumor"
+    ],
+    "answer": 1
+  },
+  {
+    "q": "ALP indicates?",
+    "options": [
+      "A. Alcohol",
+      "B. ALD",
+      "C. Cholestasis",
+      "D. Liver cancer"
+    ],
+    "answer": 2
+  },
+  {
+    "q": "GGT indicates?",
+    "options": [
+      "A. Alcohol",
+      "B. ALD",
+      "C. Cholestasis",
+      "D. Liver tumor"
+    ],
+    "answer": 2
+  },
+  {
+    "q": "PP indicates?",
+    "options": [
+      "A. Alcohol",
+      "B. Drugs",
+      "C. Cirrhosis",
+      "D. Liver cancer"
+    ],
+    "answer": 2
+  },
+  {
+    "q": "PT indicates?",
+    "options": [
+      "A. HSD",
+      "B. Drugs",
+      "C. Cirrhosis",
+      "D. Liver cancer"
+    ],
+    "answer": 0
+  },
+  {
+    "q": "ALP indicates?",
+    "options": [
+      "A. Liver tumor",
+      "B. Drugs",
+      "C. HSD",
+      "D. Alcohol"
+    ],
+    "answer": 0
+  },
+  {
+    "q": "ALP indicates?",
+    "options": [
+      "A. Alcohol",
+      "B. Cirrhosis",
+      "C. Drugs",
+      "D. Germ cell tumor"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "GGT indicates?",
+    "options": [
+      "A. Alcohol",
+      "B. Cirrhosis",
+      "C. Germ cell tumor",
+      "D. All of these"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "GGT indicates?",
+    "options": [
+      "A. Liver tumor",
+      "B. Drugs",
+      "C. Cirrhosis",
+      "D. All of these"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "PP indicates?",
+    "options": [
+      "A. Alcohol",
+      "B. Drugs",
+      "C. Germ cell tumor",
+      "D. All of these"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "PP indicates?",
+    "options": [
+      "A. Liver cancer",
+      "B. Alcohol",
+      "C. Drugs",
+      "D. All of these"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "What is tumor?",
+    "options": [
+      "A. Normal tissue",
+      "B. Mass of tissue",
+      "C. Mass of cells",
+      "D. Mass of abn tissue"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "What is TM?",
+    "options": [
+      "A. Sub in blood",
+      "B. r/t presence of tumor",
+      "C. r/t progress of tumor",
+      "D. All of these"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "Cells producing TM?",
+    "options": [
+      "A. Normal cells",
+      "B. Tumor cells",
+      "C. Young cells",
+      "D. Normal & tumor cells"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "Group of TM?",
+    "options": [
+      "A. CHO",
+      "B. Lipids",
+      "C. NA",
+      "D. Hor, enzymes"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "Use of TM?",
+    "options": [
+      "A. MT, Dx",
+      "B. Px, SD",
+      "C. F/uAx",
+      "D. All of these"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "Type of tumor Tx?",
+    "options": [
+      "A. Chemotherapy",
+      "B. Radiotherapy",
+      "C. Surgery",
+      "D. All of these"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "Decreased TM indicates?",
+    "options": [
+      "A. Tx success",
+      "B. Tx failure",
+      "C. Tumor leftover",
+      "D. All of these"
+    ],
+    "answer": 0
+  },
+  {
+    "q": "Increased TM Indicates?",
+    "options": [
+      "A. Tx success",
+      "B. Tx failure",
+      "C. Tumor leftover",
+      "D. All of these"
+    ],
+    "answer": 1
+  },
+  {
+    "q": "Slow decreased TM indicates?",
+    "options": [
+      "A. Tx success",
+      "B. Tx failure",
+      "C. Tumor leftover",
+      "D. All of these"
+    ],
+    "answer": 2
+  },
+  {
+    "q": "Hepatoma TM?",
+    "options": [
+      "A. AFP",
+      "B. hCG",
+      "C. CA 125",
+      "D. AP"
+    ],
+    "answer": 0
+  },
+  {
+    "q": "Choriocarcinoma TM?",
+    "options": [
+      "A. AFP",
+      "B. hCG",
+      "C. CA 125",
+      "D. AP, PSA"
+    ],
+    "answer": 1
+  },
+  {
+    "q": "Ovarian TM?",
+    "options": [
+      "A. AFP",
+      "B. hCG",
+      "C. CA 125",
+      "D. AP, PSA"
+    ],
+    "answer": 2
+  },
+  {
+    "q": "Prostate TM?",
+    "options": [
+      "A. AFP",
+      "B. hCG",
+      "C. CA 125",
+      "D. AP, PSA"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "Endocrine TM?",
+    "options": [
+      "A. Hormone",
+      "B. hCG",
+      "C. AP, PSA",
+      "D. All of these"
+    ],
+    "answer": 0
+  },
+  {
+    "q": "Myeloma TM?",
+    "options": [
+      "A. AP, PSA",
+      "B. Paraprotein",
+      "C. CA 125",
+      "D. hCG"
+    ],
+    "answer": 1
+  },
+  {
+    "q": "Definition of HT?",
+    "options": [
+      "A. 3CP, abn BP",
+      "B. 3CP, arrhythmia",
+      "C. 3CP, bradycardia",
+      "D. 3CP, ↑SABP"
+    ],
+    "answer": 0
+  },
+  {
+    "q": "Cx of left untreated HT?",
+    "options": [
+      "A. Stroke",
+      "B. HF, CKD",
+      "C. RP",
+      "D. All of these"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "Cx of left untreated HT?",
+    "options": [
+      "A. Liver tumor",
+      "B. Skin rashes",
+      "C. HF, CKD, RP",
+      "D. All of these"
+    ],
+    "answer": 2
+  },
+  {
+    "q": "Definition of MHT?",
+    "options": [
+      "A. SHT +RP +RF",
+      "B. HT +stroke",
+      "C. HT +HF",
+      "D. HT +HR + stroke"
+    ],
+    "answer": 0
+  },
+  {
+    "q": "Cause of HT?",
+    "options": [
+      "A. CKD, RAS, 1oHA",
+      "B. Diarrhea",
+      "C. Low sex hormone",
+      "D. All of these"
+    ],
+    "answer": 0
+  },
+  {
+    "q": "Cause of HT?",
+    "options": [
+      "A. Constipation",
+      "B. PCC, CS, obese",
+      "C. N/V",
+      "D. All of these"
+    ],
+    "answer": 1
+  },
+  {
+    "q": "Cause of HT?",
+    "options": [
+      "A. N/V",
+      "B. Low intestinal flora",
+      "C. DM, ALC, CoA",
+      "D. All of these"
+    ],
+    "answer": 2
+  },
+  {
+    "q": "What is 1o HT?",
+    "options": [
+      "A. HT, unknown cause",
+      "B. HT, known cause",
+      "C. SHT",
+      "D. All of these"
+    ],
+    "answer": 0
+  },
+  {
+    "q": "What is 2o HT?",
+    "options": [
+      "A. HT, unknown cause",
+      "B. HT, known cause",
+      "C. SHT",
+      "D. All of these"
+    ],
+    "answer": 1
+  },
+  {
+    "q": "Drugs used for HT Tx?",
+    "options": [
+      "A. ACEIs/ARBs",
+      "B. BBs, CCBs",
+      "C. Diuretics",
+      "D. All of these"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "Drugs used for HT Tx?",
+    "options": [
+      "A. PPI, antacid",
+      "B. ACEIs, ARBs",
+      "C. Antibiotics",
+      "D. Antivirals"
+    ],
+    "answer": 1
+  },
+  {
+    "q": "Drugs used for HT Tx?",
+    "options": [
+      "A. Antibacterial",
+      "B. Anthelmintics",
+      "C. CCBx, BBs",
+      "D. All of these"
+    ],
+    "answer": 2
+  },
+  {
+    "q": "Drugs used for HT Tx?",
+    "options": [
+      "A. Purgatives",
+      "B. Sedative",
+      "C. Hypnotic",
+      "D. Diuretics"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "MOA of ACEIs?",
+    "options": [
+      "A. ↓Ald",
+      "B. VD",
+      "C. ↓CO",
+      "D. ↓Vascular tone"
+    ],
+    "answer": 0
+  },
+  {
+    "q": "MOA of ARBs?",
+    "options": [
+      "A. ↓Ald",
+      "B. VD",
+      "C. ↓CO",
+      "D. ↓Vascular tone"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "MOA of BBs?",
+    "options": [
+      "A. ↓Ald",
+      "B. VD",
+      "C. ↓CO ( CARDIAC OUTPUT)",
+      "D. ↓Vascular tone"
+    ],
+    "answer": 2
+  },
+  {
+    "q": "MOA of CCBs?",
+    "options": [
+      "A. ↓Ald",
+      "B. VD",
+      "C. ↓CO",
+      "D. ↓Vascular tone"
+    ],
+    "answer": 1
+  },
+  {
+    "q": "MOA of diuretics?",
+    "options": [
+      "A. HoV",
+      "B. VD",
+      "C. ↓CO",
+      "D. ↓Vascular tone"
+    ],
+    "answer": 0
+  },
+  {
+    "q": "% Of diuretics are natriuresis?",
+    "options": [
+      "A. 0 %",
+      "B. 30%",
+      "C. 50%",
+      "D. 100%"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "Normal BP?",
+    "options": [
+      "A. <120/80",
+      "B. <130/85",
+      "C. 140/90",
+      "D. 160/100"
+    ],
+    "answer": 1
+  },
+  {
+    "q": "Optimal BP?",
+    "options": [
+      "A. <120/80",
+      "B. <130/85",
+      "C. 140/90",
+      "D. 160/100"
+    ],
+    "answer": 0
+  },
+  {
+    "q": "Mild HT?",
+    "options": [
+      "A. <120/80",
+      "B. <130/85",
+      "C. 140/90 – 159/99",
+      "D. > 180/110"
+    ],
+    "answer": 2
+  },
+  {
+    "q": "Moderate HT?",
+    "options": [
+      "A. <120/80",
+      "B. <130/85",
+      "C. > 180/110",
+      "D. 160/100 – 179/109"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "Sever HT?",
+    "options": [
+      "A. <120/80",
+      "B. <130/85",
+      "C. 140/90",
+      "D. > 180/110"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "White coat HT?",
+    "options": [
+      "A. Real HT",
+      "B. Fake HT",
+      "C. SHT",
+      "D. Mild HT"
+    ],
+    "answer": 1
+  },
+  {
+    "q": "Fn of INS?",
+    "options": [
+      "A. GU, GL",
+      "B. GGN",
+      "C. PS, IU",
+      "D. All of these"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "Fn of INS?",
+    "options": [
+      "A. GNG",
+      "B. Lipolysis",
+      "C. Ketogenesis",
+      "D. GU, GL, IU"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "Fn of INS?",
+    "options": [
+      "A. GGN, PS, GU",
+      "B. Proteolysis",
+      "C. GNG",
+      "D. All of these"
+    ],
+    "answer": 0
+  },
+  {
+    "q": "Definition of DM?",
+    "options": [
+      "A. CED",
+      "B. c/t: HG",
+      "C. d/t: LI or IR",
+      "D. All of these"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "Definition of DM?",
+    "options": [
+      "A. CED, HG, LI/IR",
+      "B. CED, HoG, LI",
+      "C. CED, HoV, IR",
+      "D. All of these"
+    ],
+    "answer": 0
+  },
+  {
+    "q": "Cause of 1o DM?",
+    "options": [
+      "A. Genetic",
+      "B. AID, virus, toxin",
+      "C. Obesity, PI",
+      "D. All of these"
+    ],
+    "answer": 1
+  },
+  {
+    "q": "Type of DM?",
+    "options": [
+      "A. 1o & 2oDM",
+      "B. 1o, 2o, & 3oDM",
+      "C. 1o, 2o, 3o, & 4oDM",
+      "D. None of them"
+    ],
+    "answer": 0
+  },
+  {
+    "q": "The features of T1DM?",
+    "options": [
+      "A. > 40y, ↑wt, 85%",
+      "B. < 30y, ↓wt, 15%",
+      "C. > 40%, ↓wt, 15%",
+      "D. All of these"
+    ],
+    "answer": 1
+  },
+  {
+    "q": "The features of T2DM?",
+    "options": [
+      "A. > 40%, ↓wt, 15%",
+      "B. > 40y, ↑wt, 85%",
+      "C. < 30y, ↓wt, 15%",
+      "D. All of these"
+    ],
+    "answer": 1
+  },
+  {
+    "q": "LCx of DM?",
+    "options": [
+      "A. MiA, RP",
+      "B. NepP",
+      "C. NeuP, MaA",
+      "D. All of these"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "LCx of DM?",
+    "options": [
+      "A. HoT, gastritis",
+      "B. High plasma protein",
+      "C. MiA, MaA, NeuP",
+      "D. All of these"
+    ],
+    "answer": 2
+  },
+  {
+    "q": "How does INS control BGL?",
+    "options": [
+      "A. GU",
+      "B. GL",
+      "C. GGN",
+      "D. All of these"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "How does INS control BGL?",
+    "options": [
+      "A. Protein synthesis",
+      "B. Ion up-taking",
+      "C. GU, GGN, GL",
+      "D. All of these"
+    ],
+    "answer": 2
+  },
+  {
+    "q": "How to delay the onset of DMCx?",
+    "options": [
+      "A. TGC",
+      "B. Alcohol",
+      "C. Eating",
+      "D. All of these"
+    ],
+    "answer": 0
+  },
+  {
+    "q": "What to do for TGC?",
+    "options": [
+      "A. Drugs, food",
+      "B. Exercise, mood",
+      "C. Sugar checking",
+      "D. All of these"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "UA is produced from?",
+    "options": [
+      "A. Base A, G",
+      "B. Base C, T",
+      "C. Base T, U",
+      "D. None of them"
+    ],
+    "answer": 0
+  },
+  {
+    "q": "Ways to form urate?",
+    "options": [
+      "A. De novo synthesis",
+      "B. Ctb of NA, ATP",
+      "C. Bd of food NA",
+      "D. All of these"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "Ways to excrete urate?",
+    "options": [
+      "A. By the skin",
+      "B. By the lungs",
+      "C. By urine, feces",
+      "D. All of these"
+    ],
+    "answer": 2
+  },
+  {
+    "q": "Ways to excrete urate?",
+    "options": [
+      "A. By the saliva",
+      "B. By the skin",
+      "C. By the lungs",
+      "D. By kidney, gut"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "Major way to excrete urate?",
+    "options": [
+      "A. By the gut",
+      "B. By the skin",
+      "C. By the urine",
+      "D. All of them"
+    ],
+    "answer": 2
+  },
+  {
+    "q": "Minor way to excrete urate?",
+    "options": [
+      "A. By the saliva",
+      "B. By the feces",
+      "C. By the kidney",
+      "D. All of them"
+    ],
+    "answer": 1
+  },
+  {
+    "q": "What is uricolysis?",
+    "options": [
+      "A. Kidney urate excretion",
+      "B. Skin urate excretion",
+      "C. UA bd by gut bacteria",
+      "D. All of these"
+    ],
+    "answer": 2
+  },
+  {
+    "q": "What is 1o HUA?",
+    "options": [
+      "A. HUA, genetic cause",
+      "B. HUA, non-genetic cause",
+      "C. Severe hypouricemia",
+      "D. All of these"
+    ],
+    "answer": 0
+  },
+  {
+    "q": "What is 2o HUA?",
+    "options": [
+      "A. HUA, genetic cause",
+      "B. HUA, non-genetic cause",
+      "C. Severe hypouricemia",
+      "D. All of these"
+    ],
+    "answer": 1
+  },
+  {
+    "q": "What is gout?",
+    "options": [
+      "A. Clinical syndrome, HUA",
+      "B. Clinical syndrome, HoUA",
+      "C. Clinical syndrome, HT",
+      "D. All of these"
+    ],
+    "answer": 0
+  },
+  {
+    "q": "What is chronic gout?",
+    "options": [
+      "A. Gout",
+      "B. d/t: urate deposits",
+      "C. In the joint",
+      "D. All of these"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "What is pseudogout?",
+    "options": [
+      "A. Other crystalline arthropathies",
+      "B. Without HUA",
+      "C. d/t: CPPC",
+      "D. all of these"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "Drugs used for gout Tx?",
+    "options": [
+      "A. Probenecid",
+      "B. Allopurinol",
+      "C. AIDs, LPAD",
+      "D. All of these"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "MOA of AIDs?",
+    "options": [
+      "A. ↓PG synthesis",
+      "B. ↑urate excretion",
+      "C. ↓urate production",
+      "D. All of these"
+    ],
+    "answer": 0
+  },
+  {
+    "q": "MOA of Allopurinol?",
+    "options": [
+      "A. ↓PG synthesis",
+      "B. ↑urate excretion",
+      "C. ↓urate production",
+      "D. All of these"
+    ],
+    "answer": 2
+  },
+  {
+    "q": "MOA of Probenecid?",
+    "options": [
+      "A. ↓PG synthesis",
+      "B. ↑urate excretion",
+      "C. ↓urate production",
+      "D. All of these"
+    ],
+    "answer": 1
+  },
+  {
+    "q": "Urate nephropathy?",
+    "options": [
+      "A. HUA CCx",
+      "B. d/t: urate deposits",
+      "C. In renal tissue/UTs",
+      "D. All of these"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "What is urate ARF?",
+    "options": [
+      "A. HUA Cx",
+      "B. d/t: urate deposits",
+      "C. during Tx of cancer",
+      "D. all of these"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "Definition of ARF?",
+    "options": [
+      "A. RF",
+      "B. Dvl over h/d",
+      "C. Reversible",
+      "D. All of these"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "Definition of CRF?",
+    "options": [
+      "A. RF",
+      "B. Dvl over m/y",
+      "C. Irreversible",
+      "D. All of these"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "Etiology of ARF?",
+    "options": [
+      "A. Kidney problem",
+      "B. KC problem",
+      "C. Urine blockage",
+      "D. All of these"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "What indicates LRFn?",
+    "options": [
+      "A. HG, HoTH",
+      "B. HU, HCN",
+      "C. HN, HK",
+      "D. All of these"
+    ],
+    "answer": 1
+  },
+  {
+    "q": "Dx of ARF?",
+    "options": [
+      "A. Identify Pr/PoR factor",
+      "B. Hx/Exam of Pt",
+      "C. BCF",
+      "D. All of these"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "Ex of BCF in ARF?",
+    "options": [
+      "A. HU, HCN",
+      "B. MA, HK",
+      "C. HUOsmo",
+      "D. All of these"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "Pre-renal Mech?",
+    "options": [
+      "A. RRP",
+      "B. U/UO",
+      "C. KTD",
+      "D. None of them"
+    ],
+    "answer": 0
+  },
+  {
+    "q": "Post-renal Mech?",
+    "options": [
+      "A. RRP",
+      "B. U/UO",
+      "C. KTD",
+      "D. None of them"
+    ],
+    "answer": 1
+  },
+  {
+    "q": "Renal Mech?",
+    "options": [
+      "A. RRP",
+      "B. U/UO",
+      "C. KTD",
+      "D. None of them"
+    ],
+    "answer": 2
+  },
+  {
+    "q": "Pre-R factors?",
+    "options": [
+      "A. BL, HoV",
+      "B. RS, CA",
+      "C. GN, NT",
+      "D. All of them"
+    ],
+    "answer": 0
+  },
+  {
+    "q": "Post-R factors?",
+    "options": [
+      "A. BL, HoV",
+      "B. RS, CA",
+      "C. GN, NT",
+      "D. All of them"
+    ],
+    "answer": 1
+  },
+  {
+    "q": "Renal factors?",
+    "options": [
+      "A. BL, HoV",
+      "B. RS, CA",
+      "C. GN, NT",
+      "D. All of them"
+    ],
+    "answer": 2
+  },
+  {
+    "q": "Mx of ARF?",
+    "options": [
+      "A. Cx of Pre/Post-RF",
+      "B. Tx of UD, DFBC",
+      "C. Creatinine/K meas, HD",
+      "D. All of these"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "Indication of HD?",
+    "options": [
+      "A. Rapidly ↑K",
+      "B. Severe acidosis",
+      "C. Fluid overload",
+      "D. All of these"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "Life-threatening of ARF?",
+    "options": [
+      "A. HK",
+      "B. HU",
+      "C. MA",
+      "D. All of these"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "Sex steroid hormone?",
+    "options": [
+      "A. Gonad SH",
+      "B. Control rep.fn",
+      "C. Control sex dvl",
+      "D. All of these"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "Ex of SSH?",
+    "options": [
+      "A. T, E2, P",
+      "B. Ald, Cor, AD",
+      "C. INS, NA, DA",
+      "D. All of these"
+    ],
+    "answer": 0
+  },
+  {
+    "q": "What is fn of testes?",
+    "options": [
+      "A. E2, ovum production",
+      "B. T, sperm production",
+      "C. P, E2 production",
+      "D. All of these"
+    ],
+    "answer": 1
+  },
+  {
+    "q": "What is the fn of T?",
+    "options": [
+      "A. FSSC",
+      "B. MSSC",
+      "C. Ovum secretion",
+      "D. All of these"
+    ],
+    "answer": 1
+  },
+  {
+    "q": "MHoG results?",
+    "options": [
+      "A. ↓E2, ovum",
+      "B. ↓P, E2",
+      "C. ↓T, sperm",
+      "D. None of them"
+    ],
+    "answer": 2
+  },
+  {
+    "q": "M1o HoG?",
+    "options": [
+      "A. HoG, ↓testes",
+      "B. HoG, impaired HTH",
+      "C. HoG, impaired PG",
+      "D. None of them"
+    ],
+    "answer": 0
+  },
+  {
+    "q": "M2o HoG?",
+    "options": [
+      "A. HoG, ↓testes",
+      "B. HoG, impaired HTH, PG",
+      "C. HoG, ↓ovaries",
+      "D. None of them"
+    ],
+    "answer": 1
+  },
+  {
+    "q": "Cause of M1o HoG?",
+    "options": [
+      "A. KS, infection",
+      "B. Trauma, irradiation",
+      "C. Cytotoxic drugs",
+      "D. All of these"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "Cause of M2o HoG?",
+    "options": [
+      "A. KS, infection",
+      "B. Trauma, irradiation",
+      "C. PT, HTH d/o",
+      "D. All of these"
+    ],
+    "answer": 2
+  },
+  {
+    "q": "E2 is responsible for?",
+    "options": [
+      "A. FSSC",
+      "B. FG",
+      "C. DOE",
+      "D. All of these"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "FSHD results?",
+    "options": [
+      "A. Sub-fertility",
+      "B. Amenorrhea",
+      "C. Oligomenorrhea",
+      "D. All of these"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "FSHD results?",
+    "options": [
+      "A. Sub-fertility",
+      "B. Hirsutism",
+      "C. Virilism",
+      "D. All of these"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "What, HPRL causes on 2 sexes?",
+    "options": [
+      "A. Galactorrhea",
+      "B. Infertility",
+      "C. Hirsutism",
+      "D. All of these"
+    ],
+    "answer": 1
+  },
+  {
+    "q": "Early indication of HPRL woman?",
+    "options": [
+      "A. Hirsutism",
+      "B. Virilism",
+      "C. Galactorrhea, amenorrhea",
+      "D. MSSC"
+    ],
+    "answer": 2
+  },
+  {
+    "q": "What are causes of HPRL?",
+    "options": [
+      "A. Stress, drugs",
+      "B. 1oHT, PRLOMA",
+      "C. HIS",
+      "D. All of these"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "What to do for PTAx?",
+    "options": [
+      "A. Urine test",
+      "B. BP measurement",
+      "C. DFTs, imaging",
+      "D. All of these"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "Drug group use for PTTx?",
+    "options": [
+      "A. AIDs",
+      "B. NSAIDs",
+      "C. DA AG",
+      "D. DA ATG"
+    ],
+    "answer": 2
+  },
+  {
+    "q": "S/Sx for Infancy HoP?",
+    "options": [
+      "A. Short stature",
+      "B. Infertility",
+      "C. ↓Libido, MSSC",
+      "D. HoG, HoTH"
+    ],
+    "answer": 0
+  },
+  {
+    "q": "S/Sx for Rep.woman HoP?",
+    "options": [
+      "A. Short stature",
+      "B. Infertility",
+      "C. ↓Libido, MSSC",
+      "D. HoG, HoTH"
+    ],
+    "answer": 1
+  },
+  {
+    "q": "S/Sx for man HoP?",
+    "options": [
+      "A. Short stature",
+      "B. Infertility",
+      "C. ↓Libido, MSSC",
+      "D. HoG, HoTH"
+    ],
+    "answer": 2
+  },
+  {
+    "q": "S/Sx for elderly Pt HoP?",
+    "options": [
+      "A. Short stature",
+      "B. Infertility",
+      "C. ↓Libido, MSSC",
+      "D. HoG, HoTH."
+    ],
+    "answer": 3
+  }
+];
+
+let state = loadState();
+let answers = {};
+let currentSessionIndex = 0;
+let currentQuestionIndex = 0;
+let showScore = false;
+let selectedAdmin = { session: 0, question: 0 };
+let adminUnlocked = false;
+let deleteSelected = new Set();
+
+function deepClone(x){ return JSON.parse(JSON.stringify(x)); }
+function optionLabel(i){ return "ABCDEFGHIJKLMNOPQRSTUVWXYZ"[i] || String(i + 1); }
+function normalizeQuestion(q){
+  const opts = Array.isArray(q.options) && q.options.length >= 2 ? q.options : ["A. Option A","B. Option B"];
+  const ans = Math.max(0, Math.min(Number(q.answer || 0), opts.length - 1));
+  return { q: q.q || "Untitled question", options: opts, answer: ans };
+}
+function buildOriginalState(){
+  let idx = 0;
+  const sessions = ORIGINAL_SESSION_SIZES.map((size, i) => {
+    const qs = ORIGINAL_QUESTIONS.slice(idx, idx + size).map(normalizeQuestion);
+    idx += size;
+    return { name: `Session ${i + 1}`, questions: qs };
+  });
+  return { header: deepClone(ORIGINAL_HEADER), background: deepClone(ORIGINAL_BACKGROUND), buttonLayout: deepClone(ORIGINAL_BUTTON_LAYOUT), adminPassword: ADMIN_PASSWORD, sessions };
+}
+function loadState(){
+  try{
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if(saved){
+      const parsed = JSON.parse(saved);
+      if(parsed && parsed.header && Array.isArray(parsed.sessions)){
+        if(!parsed.background) parsed.background = deepClone(ORIGINAL_BACKGROUND);
+        if(!parsed.buttonLayout) parsed.buttonLayout = deepClone(ORIGINAL_BUTTON_LAYOUT);
+        if(!Array.isArray(parsed.buttonLayout.adminActionOrder)){
+          parsed.buttonLayout.adminActionOrder = deepClone(ORIGINAL_BUTTON_LAYOUT.adminActionOrder);
+        }
+        if(!parsed.buttonLayout.adminButtonPositions || typeof parsed.buttonLayout.adminButtonPositions !== "object"){
+          parsed.buttonLayout.adminButtonPositions = {};
+        }
+        if(!parsed.adminPassword) parsed.adminPassword = ADMIN_PASSWORD;
+        return parsed;
+      }
+    }
+  }catch(e){ console.warn(e); }
+  return buildOriginalState();
+}
+function saveState(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+function applyHeader(){
+  document.getElementById("siteTitle").textContent = state.header.title || ORIGINAL_HEADER.title;
+  document.getElementById("siteSubtitle").textContent = state.header.subtitle || ORIGINAL_HEADER.subtitle;
+}
+function normalizeAdminActionOrder(order){
+  const first = ["headerBtn", "bgBtn", "adminGearBtn", "securityBtn", "smartMoveQuestionBtn"];
+  const last = ["resetOriginalBtn", "exportHtmlBtn"];
+  const given = Array.isArray(order) ? order.map(id => (id === "moveQuestionUpBtn" || id === "moveQuestionDownBtn") ? "smartMoveQuestionBtn" : id) : [];
+  const middle = given.filter(id => first.includes(id));
+  first.forEach(id => { if(!middle.includes(id)) middle.push(id); });
+  return middle.concat(last);
+}
+function applyButtonLayout(){
+  const row = document.getElementById("adminActionButtons");
+  if(!row) return;
+  state.buttonLayout = state.buttonLayout || deepClone(ORIGINAL_BUTTON_LAYOUT);
+  state.buttonLayout.adminActionOrder = normalizeAdminActionOrder(state.buttonLayout.adminActionOrder);
+  state.buttonLayout.adminButtonPositions = {};
+  state.buttonLayout.adminActionOrder.forEach(id => {
+    const btn = document.getElementById(id);
+    if(!btn) return;
+    if(btn.parentElement !== row) row.appendChild(btn);
+    else row.appendChild(btn);
+    btn.classList.remove("free-placed", "dragging");
+    btn.removeAttribute("style");
+  });
+}
+function saveAdminButtonOrder(){
+  const row = document.getElementById("adminActionButtons");
+  if(!row) return;
+  state.buttonLayout = state.buttonLayout || deepClone(ORIGINAL_BUTTON_LAYOUT);
+  state.buttonLayout.adminActionOrder = Array.from(row.querySelectorAll("button[data-action-key]")).map(btn => btn.dataset.actionKey);
+  state.buttonLayout.adminButtonPositions = {};
+  saveState();
+}
+function initAdminButtonDrag(){
+  applyButtonLayout();
+}
+
+function applyBackground(){
+  const bg = state.background || ORIGINAL_BACKGROUND;
+  const img = document.getElementById("bgImage");
+  const video = document.getElementById("bgVideo");
+  const overlay = document.getElementById("bgOverlay");
+  const videoSource = bg.uploadedVideoData || bg.videoUrl || "";
+  img.style.backgroundImage = bg.imageUrl ? `url("${bg.imageUrl}")` : "";
+  if(videoSource){
+    if(video.src !== videoSource) video.src = videoSource;
+    video.muted = bg.muted !== false;
+    video.loop = true;
+    video.playsInline = true;
+    video.style.display = "block";
+    if(bg.playing !== false) video.play().catch(()=>{});
+    else video.pause();
+  } else {
+    video.pause();
+    video.removeAttribute("src");
+    video.style.display = "none";
+  }
+  overlay.style.background = `rgba(255,255,255,${Number(bg.overlayOpacity || 0)})`;
+  document.body.style.backgroundColor = bg.imageUrl || videoSource ? "transparent" : "#ffffff";
+  updateVideoButtons();
+}
+function updateVideoButtons(){
+  const bg = state.background || ORIGINAL_BACKGROUND;
+  const playBtn = document.getElementById("videoPlayBtn");
+  const muteBtn = document.getElementById("videoMuteBtn");
+  if(playBtn) playBtn.textContent = bg.playing === false ? "▶️ Play" : "⏸️ Pause";
+  if(muteBtn) muteBtn.textContent = bg.muted === false ? "🔊 Sound" : "🔇 Silent";
+}
+function currentSession(){ return state.sessions[currentSessionIndex] || state.sessions[0]; }
+function questionKey(si, qi){ return `${si}:${qi}`; }
+function ensurePosition(){
+  if(state.sessions.length === 0) state.sessions.push({name:"Session 1", questions:[]});
+  currentSessionIndex = Math.max(0, Math.min(currentSessionIndex, state.sessions.length - 1));
+  const s = currentSession();
+  currentQuestionIndex = Math.max(0, Math.min(currentQuestionIndex, Math.max(0, s.questions.length - 1)));
+}
+function answerState(si, qi){
+  const s = state.sessions[si]; if(!s || !s.questions[qi]) return "unanswered";
+  const chosen = answers[questionKey(si,qi)];
+  if(chosen === undefined || chosen === null) return "unanswered";
+  return chosen === s.questions[qi].answer ? "correct" : "wrong";
+}
+function render(){
+  applyHeader();
+  applyBackground();
+  applyButtonLayout();
+  ensurePosition();
+  const s = currentSession();
+  document.getElementById("sessionTitle").textContent = `Session ${currentSessionIndex + 1} of ${state.sessions.length}`;
+  document.getElementById("prevSessionBtn").disabled = currentSessionIndex === 0;
+  document.getElementById("nextSessionBtn").disabled = currentSessionIndex === state.sessions.length - 1;
+  const answered = s.questions.filter((_,i)=>answers[questionKey(currentSessionIndex,i)] !== undefined).length;
+  document.getElementById("progressFill").style.width = (s.questions.length ? answered / s.questions.length * 100 : 0) + "%";
+  renderBubbles();
+  if(showScore) renderScore(); else renderQuestion();
+}
+function renderBubbles(){
+  const s = currentSession();
+  const box = document.getElementById("bubbles");
+  box.innerHTML = "";
+  s.questions.forEach((_, i) => {
+    const b = document.createElement("div");
+    b.className = "bubble";
+    const st = answerState(currentSessionIndex, i);
+    if(st === "correct") b.classList.add("correct");
+    if(st === "wrong") b.classList.add("wrong");
+    if(!showScore && i === currentQuestionIndex) b.classList.add("active");
+    b.textContent = i + 1;
+    b.onclick = () => { currentQuestionIndex = i; showScore = false; render(); };
+    box.appendChild(b);
+  });
+}
+function renderQuestion(){
+  document.getElementById("questionView").style.display = "";
+  document.getElementById("scoreView").style.display = "none";
+  const s = currentSession();
+  const q = s.questions[currentQuestionIndex];
+  if(!q){
+    document.getElementById("questionCounter").textContent = "No questions";
+    document.getElementById("answeredCounter").textContent = "";
+    document.getElementById("questionText").textContent = "This session is empty. Use ⚙️ Options inside Admin Panel to add questions.";
+    document.getElementById("options").innerHTML = "";
+    document.getElementById("prevBtn").disabled = true;
+    document.getElementById("nextBtn").disabled = true;
+    return;
+  }
+  const chosen = answers[questionKey(currentSessionIndex,currentQuestionIndex)];
+  document.getElementById("questionCounter").textContent = `Question ${currentQuestionIndex + 1} of ${s.questions.length}`;
+  document.getElementById("answeredCounter").textContent = `Answered ${s.questions.filter((_,i)=>answers[questionKey(currentSessionIndex,i)] !== undefined).length}/${s.questions.length}`;
+  document.getElementById("questionText").textContent = q.q;
+  const opts = document.getElementById("options");
+  opts.innerHTML = "";
+  q.options.forEach((opt, idx) => {
+    const btn = document.createElement("button");
+    btn.className = "option";
+    btn.textContent = opt;
+    if(chosen !== undefined){
+      if(idx === q.answer) btn.classList.add("correct");
+      if(idx === chosen && chosen !== q.answer) btn.classList.add("wrong");
+    }
+    btn.onclick = () => { answers[questionKey(currentSessionIndex,currentQuestionIndex)] = idx; render(); };
+    opts.appendChild(btn);
+  });
+  document.getElementById("prevBtn").disabled = currentQuestionIndex === 0;
+  document.getElementById("nextBtn").disabled = false;
+  document.getElementById("nextBtn").textContent = currentQuestionIndex === s.questions.length - 1 ? "Finish Session" : "Next →";
+}
+function renderScore(){
+  document.getElementById("questionView").style.display = "none";
+  document.getElementById("scoreView").style.display = "";
+  const s = currentSession();
+  let correct=0, wrong=0, skipped=0;
+  s.questions.forEach((q,i)=>{
+    const chosen = answers[questionKey(currentSessionIndex,i)];
+    if(chosen === undefined) skipped++;
+    else if(chosen === q.answer) correct++;
+    else wrong++;
+  });
+  const pct = s.questions.length ? Math.round(correct / s.questions.length * 100) : 0;
+  document.getElementById("scoreTitle").textContent = `${s.name || "Session"} Complete`;
+  const circle = document.getElementById("scoreCircle");
+  circle.textContent = pct + "%";
+  circle.style.setProperty("--score-deg", pct * 3.6 + "deg");
+  document.getElementById("correctCount").textContent = correct;
+  document.getElementById("wrongCount").textContent = wrong;
+  document.getElementById("skippedCount").textContent = skipped;
+}
+function switchSession(delta){ currentSessionIndex += delta; currentQuestionIndex = 0; showScore = false; ensurePosition(); render(); }
+document.getElementById("prevSessionBtn").onclick = () => switchSession(-1);
+document.getElementById("nextSessionBtn").onclick = () => switchSession(1);
+document.getElementById("prevBtn").onclick = () => { if(currentQuestionIndex > 0){ currentQuestionIndex--; render(); } };
+document.getElementById("nextBtn").onclick = () => { const s = currentSession(); if(currentQuestionIndex >= s.questions.length - 1) showScore = true; else currentQuestionIndex++; render(); };
+document.getElementById("restartBtn").onclick = () => { const s = currentSession(); s.questions.forEach((_,i)=>delete answers[questionKey(currentSessionIndex,i)]); currentQuestionIndex=0; showScore=false; render(); };
+
+const ADMIN_SESSION_KEY = "nortonAdminUnlockedSession";
+const ADMIN_REMEMBER_KEY = "nortonAdminRememberedDevice";
+function adminPasswordToken(){
+  try{ return btoa(unescape(encodeURIComponent(getAdminPassword()))); }
+  catch(e){ return getAdminPassword(); }
+}
+function isAdminRemembered(){
+  const token = adminPasswordToken();
+  return sessionStorage.getItem(ADMIN_SESSION_KEY) === token || localStorage.getItem(ADMIN_REMEMBER_KEY) === token;
+}
+function openAdmin(){
+  document.getElementById("adminOverlay").style.display = "block";
+  if(isAdminRemembered()){
+    showAdminPanel();
+    return;
+  }
+  adminUnlocked = false;
+  document.getElementById("passwordGate").style.display = "block";
+  document.getElementById("adminPanel").style.display = "none";
+  document.getElementById("passwordError").textContent = "";
+  document.getElementById("adminPassword").value = "";
+  document.getElementById("adminPassword").type = "password";
+  document.getElementById("togglePasswordBtn").checked = false;
+  const remember = document.getElementById("rememberAdminBtn");
+  if(remember) remember.checked = localStorage.getItem(ADMIN_REMEMBER_KEY) === adminPasswordToken();
+  setTimeout(()=>document.getElementById("adminPassword").focus(),50);
+}
+function closeAdmin(){
+  adminUnlocked = false;
+  document.getElementById("adminOverlay").style.display = "none";
+  document.getElementById("passwordGate").style.display = "block";
+  document.getElementById("adminPanel").style.display = "none";
+  document.getElementById("adminPassword").value = "";
+}
+function getAdminPassword(){
+  return (state && state.adminPassword) || ADMIN_PASSWORD;
+}
+function checkPassword(){
+  if(document.getElementById("adminPassword").value === getAdminPassword()){
+    const token = adminPasswordToken();
+    sessionStorage.setItem(ADMIN_SESSION_KEY, token);
+    const remember = document.getElementById("rememberAdminBtn");
+    if(remember && remember.checked) localStorage.setItem(ADMIN_REMEMBER_KEY, token);
+    showAdminPanel();
+  }
+  else document.getElementById("passwordError").textContent = "Wrong password.";
+}
+function changeAdminPassword(){
+  const current = document.getElementById("currentAdminPasswordInput").value;
+  const next = document.getElementById("newAdminPasswordInput").value;
+  const confirmNext = document.getElementById("confirmAdminPasswordInput").value;
+  const status = document.getElementById("adminPasswordStatus");
+  if(current !== getAdminPassword()){ status.textContent = "Current password is wrong."; status.style.color = "var(--red)"; return; }
+  if(!next || next.length < 4){ status.textContent = "Use at least 4 characters."; status.style.color = "var(--red)"; return; }
+  if(next !== confirmNext){ status.textContent = "New passwords do not match."; status.style.color = "var(--red)"; return; }
+  state.adminPassword = next;
+  saveState();
+  localStorage.removeItem(ADMIN_REMEMBER_KEY);
+  sessionStorage.setItem(ADMIN_SESSION_KEY, adminPasswordToken());
+  document.getElementById("currentAdminPasswordInput").value = "";
+  document.getElementById("newAdminPasswordInput").value = "";
+  document.getElementById("confirmAdminPasswordInput").value = "";
+  status.textContent = "Password changed. Export the HTML to keep it in the downloaded file.";
+  status.style.color = "var(--green)";
+}
+function showAdminPanel(){
+  adminUnlocked = true;
+  document.getElementById("passwordGate").style.display = "none";
+  document.getElementById("adminPanel").style.display = "block";
+  if(!state.sessions[selectedAdmin.session]) selectedAdmin = {session:0, question:0};
+  loadBackgroundInputs();
+  ["currentAdminPasswordInput","newAdminPasswordInput","confirmAdminPasswordInput"].forEach(id=>{ const el=document.getElementById(id); if(el) el.value=""; });
+  const ps = document.getElementById("adminPasswordStatus"); if(ps) ps.textContent = "";
+  renderAdminList();
+  runQuestionSearch();
+  loadAdminEditor();
+}
+
+function runQuestionSearch(){
+  const input = document.getElementById("questionSearchInput");
+  const results = document.getElementById("questionSearchResults");
+  if(!input || !results) return;
+  const term = input.value.trim().toLowerCase();
+  results.innerHTML = "";
+  if(!term){
+    results.innerHTML = '<div class="small-muted">Type a keyword to search all questions.</div>';
+    return;
+  }
+  const matches = [];
+  state.sessions.forEach((s, si) => {
+    s.questions.forEach((q, qi) => {
+      const fullText = (q.q + " " + q.options.join(" ")).toLowerCase();
+      if(fullText.includes(term)){
+        matches.push({sessionIndex:si, questionIndex:qi, sessionName:s.name, question:q});
+      }
+    });
+  });
+  if(matches.length === 0){
+    results.innerHTML = '<div class="small-muted">No matching questions found.</div>';
+    return;
+  }
+  matches.slice(0, 80).forEach(m => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "search-result";
+    btn.innerHTML = `<strong>${escapeHtml(m.sessionName)} — Q${m.questionIndex + 1}</strong><br>${escapeHtml(m.question.q.slice(0,120))}${m.question.q.length > 120 ? "..." : ""}`;
+    btn.onclick = () => {
+      selectedAdmin = {session:m.sessionIndex, question:m.questionIndex};
+      currentSessionIndex = m.sessionIndex;
+      currentQuestionIndex = m.questionIndex;
+      showScore = false;
+      renderAdminList();
+      loadAdminEditor();
+      render();
+    };
+    results.appendChild(btn);
+  });
+  if(matches.length > 80){
+    const note = document.createElement("div");
+    note.className = "small-muted";
+    note.textContent = `Showing first 80 of ${matches.length} results.`;
+    results.appendChild(note);
+  }
+}
+
+function renderAdminList(){
+  const list = document.getElementById("adminList");
+  list.innerHTML = "";
+  const total = state.sessions.reduce((sum,s)=>sum+s.questions.length,0);
+  document.getElementById("adminCount").textContent = `${total} questions, ${state.sessions.length} sessions`;
+  runQuestionSearch();
+  state.sessions.forEach((s, si)=>{
+    const label = document.createElement("div");
+    label.className = "small-muted";
+    label.style.fontWeight = "900";
+    label.style.margin = "8px 4px";
+    label.textContent = `${s.name} (${s.questions.length})`;
+    list.appendChild(label);
+    s.questions.forEach((q, qi)=>{
+      const btn = document.createElement("button");
+      btn.className = "list-item" + (selectedAdmin.session===si && selectedAdmin.question===qi ? " active" : "");
+      btn.textContent = `${qi+1}. ${q.q.slice(0,68)}${q.q.length>68 ? "..." : ""}`;
+      btn.onclick = () => { selectedAdmin = {session:si, question:qi}; renderAdminList(); loadAdminEditor(); };
+      list.appendChild(btn);
+    });
+  });
+}
+function makeOptionRow(containerId, value, onChange){
+  const wrap = document.createElement("div");
+  wrap.className = "option-row";
+  const input = document.createElement("input");
+  input.value = value;
+  input.oninput = onChange;
+  const remove = document.createElement("button");
+  remove.type = "button";
+  remove.textContent = "Remove";
+  remove.onclick = () => {
+    const container = document.getElementById(containerId);
+    if(container.querySelectorAll(".option-row").length <= 2){ alert("A question must have at least 2 options."); return; }
+    wrap.remove(); onChange();
+  };
+  wrap.appendChild(input); wrap.appendChild(remove);
+  return wrap;
+}
+function optionRowsToArray(containerId){
+  return Array.from(document.querySelectorAll(`#${containerId} input`)).map(i=>i.value.trim()).filter(Boolean);
+}
+function refreshAnswerSelect(selectId, count, selected){
+  const sel = document.getElementById(selectId);
+  const current = selected ?? Number(sel.value || 0);
+  sel.innerHTML = "";
+  for(let i=0;i<count;i++){
+    const opt = document.createElement("option");
+    opt.value = i;
+    opt.textContent = optionLabel(i);
+    sel.appendChild(opt);
+  }
+  sel.value = String(Math.min(Number(current || 0), Math.max(0,count-1)));
+}
+function loadAdminEditor(){
+  const s = state.sessions[selectedAdmin.session];
+  const q = s && s.questions[selectedAdmin.question];
+  document.getElementById("editQ").value = q ? q.q : "";
+  const rows = document.getElementById("adminOptionRows");
+  rows.innerHTML = "";
+  const moveBtn = document.getElementById("smartMoveQuestionBtn");
+  const info = document.getElementById("moveQuestionInfo");
+  if(!q){
+    refreshAnswerSelect("editAnswer",0,0);
+    if(moveBtn) moveBtn.disabled = true;
+    if(info) info.textContent = "No question selected.";
+    refreshSmartMovePanel();
+    return;
+  }
+  q.options.forEach(opt => rows.appendChild(makeOptionRow("adminOptionRows", opt, saveAdminEditor)));
+  refreshAnswerSelect("editAnswer", q.options.length, q.answer);
+  if(moveBtn) moveBtn.disabled = false;
+  if(info) info.textContent = `Selected: ${s.name} question ${selectedAdmin.question + 1} of ${s.questions.length}.`;
+  refreshSmartMovePanel();
+}
+function saveAdminEditor(){
+  const s = state.sessions[selectedAdmin.session];
+  const q = s && s.questions[selectedAdmin.question];
+  if(!q) return;
+  const opts = optionRowsToArray("adminOptionRows");
+  if(opts.length < 2) return;
+  q.q = document.getElementById("editQ").value.trim() || "Untitled question";
+  q.options = opts;
+  q.answer = Math.min(Number(document.getElementById("editAnswer").value || 0), opts.length - 1);
+  refreshAnswerSelect("editAnswer", opts.length, q.answer);
+  saveState();
+  renderAdminList();
+  render();
+}
+document.getElementById("questionSearchInput").addEventListener("input", runQuestionSearch);
+document.getElementById("editQ").addEventListener("input", saveAdminEditor);
+document.getElementById("editAnswer").addEventListener("change", saveAdminEditor);
+document.getElementById("adminAddOptionBtn").onclick = () => {
+  const rows = document.getElementById("adminOptionRows");
+  rows.appendChild(makeOptionRow("adminOptionRows", `${optionLabel(rows.querySelectorAll("input").length)}. New option`, saveAdminEditor));
+  saveAdminEditor();
+};
+
+function rebuildAnswersFromQuestionMap(answerByQuestion){
+  const nextAnswers = {};
+  state.sessions.forEach((session, si) => {
+    session.questions.forEach((question, qi) => {
+      if(answerByQuestion.has(question)){
+        nextAnswers[questionKey(si, qi)] = answerByQuestion.get(question);
+      }
+    });
+  });
+  answers = nextAnswers;
+}
+function captureAnswersByQuestion(){
+  const map = new Map();
+  state.sessions.forEach((session, si) => {
+    session.questions.forEach((question, qi) => {
+      const key = questionKey(si, qi);
+      if(answers[key] !== undefined) map.set(question, answers[key]);
+    });
+  });
+  return map;
+}
+let smartMoveMode = "single";
+let smartMoveSelected = new Set();
+
+function selectedMoveKeys(){
+  const keys = [];
+  if(smartMoveMode === "single"){
+    const s = state.sessions[selectedAdmin.session];
+    if(s && s.questions[selectedAdmin.question]) keys.push(`${selectedAdmin.session}:${selectedAdmin.question}`);
+    return keys;
+  }
+  if(smartMoveMode === "all"){
+    const s = state.sessions[selectedAdmin.session];
+    if(s) s.questions.forEach((q, qi) => keys.push(`${selectedAdmin.session}:${qi}`));
+    return keys;
+  }
+  smartMoveSelected.forEach(key => keys.push(key));
+  keys.sort((a,b) => {
+    const [as, aq] = a.split(":").map(Number);
+    const [bs, bq] = b.split(":").map(Number);
+    return as === bs ? aq - bq : as - bs;
+  });
+  return keys;
+}
+function setSmartMoveMode(mode){
+  smartMoveMode = mode;
+  const singleBtn = document.getElementById("moveSingleModeBtn");
+  const multiBtn = document.getElementById("moveMultiModeBtn");
+  const allBtn = document.getElementById("moveAllModeBtn");
+  if(singleBtn) singleBtn.classList.toggle("active", mode === "single");
+  if(multiBtn) multiBtn.classList.toggle("active", mode === "multi");
+  if(allBtn) allBtn.classList.toggle("active", mode === "all");
+  const area = document.getElementById("moveMultiSelectArea");
+  if(area) area.style.display = mode === "multi" ? "block" : "none";
+  const btn = document.getElementById("applySmartMoveBtn");
+  if(btn) btn.textContent = mode === "single" ? "Move Question" : "Move Questions";
+  refreshSmartMovePanel();
+}
+function refreshMoveChecklist(){
+  const list = document.getElementById("moveQuestionChecklist");
+  if(!list) return;
+  list.innerHTML = "";
+  const s = state.sessions[selectedAdmin.session];
+  if(!s){ list.innerHTML = '<div class="small-muted">No session selected.</div>'; return; }
+  s.questions.forEach((question, qi) => {
+    const key = `${selectedAdmin.session}:${qi}`;
+    const row = document.createElement("label");
+    row.className = "check-row" + (qi === selectedAdmin.question ? " active" : "");
+    row.innerHTML = `<input type="checkbox" data-move-key="${key}"><span>Q${qi + 1}: ${escapeHtml(question.q)}</span>`;
+    const checkbox = row.querySelector("input");
+    checkbox.checked = smartMoveSelected.has(key) || qi === selectedAdmin.question;
+    if(checkbox.checked) smartMoveSelected.add(key);
+    checkbox.addEventListener("change", () => {
+      if(checkbox.checked) smartMoveSelected.add(key); else smartMoveSelected.delete(key);
+      refreshSmartMovePanel();
+    });
+    list.appendChild(row);
+  });
+}
+function refreshSmartMovePanel(){
+  const targetSession = document.getElementById("moveTargetSession");
+  const targetPosition = document.getElementById("moveTargetPosition");
+  const currentInfo = document.getElementById("smartMoveCurrentInfo");
+  const status = document.getElementById("smartMoveStatus");
+  if(!targetSession || !targetPosition) return;
+
+  const savedTargetSession = targetSession.value || String(selectedAdmin.session || 0);
+  const savedPosition = targetPosition.value || "end";
+
+  // Remove saved multi selections that no longer exist.
+  smartMoveSelected = new Set(Array.from(smartMoveSelected).filter(key => {
+    const [si, qi] = key.split(":").map(Number);
+    return state.sessions[si] && state.sessions[si].questions[qi];
+  }));
+
+  targetSession.innerHTML = "";
+  state.sessions.forEach((session, index) => {
+    const opt = document.createElement("option");
+    opt.value = index;
+    opt.textContent = `${session.name} (${session.questions.length})`;
+    targetSession.appendChild(opt);
+  });
+  targetSession.value = String(Math.min(Number(savedTargetSession || selectedAdmin.session || 0), state.sessions.length - 1));
+
+  refreshMoveChecklist();
+  const moveKeys = selectedMoveKeys();
+  const selectedCount = moveKeys.length;
+  const sourceSession = state.sessions[selectedAdmin.session];
+  const selectedQuestion = sourceSession && sourceSession.questions[selectedAdmin.question];
+  if(currentInfo){
+    if(smartMoveMode === "single"){
+      currentInfo.textContent = selectedQuestion ? `Selected question to move: ${sourceSession.name} Q${selectedAdmin.question + 1}: ${selectedQuestion.q}` : "Select a question first, then choose where to move it.";
+    }else if(smartMoveMode === "all"){
+      currentInfo.textContent = sourceSession ? `Selected all ${sourceSession.questions.length} questions from ${sourceSession.name}.` : "No session selected.";
+    }else{
+      currentInfo.textContent = selectedCount ? `Selected ${selectedCount} question${selectedCount === 1 ? "" : "s"} to move.` : "Tick one or more questions to move.";
+    }
+  }
+
+  const targetIndex = Number(targetSession.value || 0);
+  const target = state.sessions[targetIndex];
+  const movingKeysInTarget = new Set(moveKeys.filter(key => Number(key.split(":")[0]) === targetIndex).map(key => Number(key.split(":")[1])));
+
+  targetPosition.innerHTML = "";
+  const beginning = document.createElement("option");
+  beginning.value = "beginning";
+  beginning.textContent = "Beginning of session";
+  targetPosition.appendChild(beginning);
+
+  if(target){
+    target.questions.forEach((question, index) => {
+      if(movingKeysInTarget.has(index)) return;
+      const opt = document.createElement("option");
+      opt.value = `after:${index}`;
+      opt.textContent = `After Q${index + 1}: ${question.q}`;
+      targetPosition.appendChild(opt);
+    });
+  }
+
+  const end = document.createElement("option");
+  end.value = "end";
+  end.textContent = "End of session";
+  targetPosition.appendChild(end);
+
+  if(Array.from(targetPosition.options).some(opt => opt.value === savedPosition)){
+    targetPosition.value = savedPosition;
+  }else{
+    targetPosition.value = "end";
+  }
+
+  if(status && !selectedCount) status.textContent = smartMoveMode === "multi" ? "Tick one or more questions first." : "Select a question from the list first.";
+}
+function applySmartMoveQuestion(){
+  saveAdminEditor();
+  const status = document.getElementById("smartMoveStatus");
+  const moveKeys = selectedMoveKeys();
+  if(!moveKeys.length){ if(status) status.textContent = "No questions selected."; return; }
+
+  const targetSessionIndex = Number(document.getElementById("moveTargetSession").value || 0);
+  const targetPositionValue = document.getElementById("moveTargetPosition").value || "end";
+  const targetSession = state.sessions[targetSessionIndex];
+  if(!targetSession){ if(status) status.textContent = "Target session not found."; return; }
+
+  const answerByQuestion = captureAnswersByQuestion();
+  const items = moveKeys.map(key => {
+    const [si, qi] = key.split(":").map(Number);
+    const session = state.sessions[si];
+    const question = session && session.questions[qi];
+    return question ? {si, qi, question} : null;
+  }).filter(Boolean);
+  if(!items.length){ if(status) status.textContent = "Selected questions were not found."; return; }
+
+  // Preserve the original order, grouped by session then question number.
+  items.sort((a,b) => a.si === b.si ? a.qi - b.qi : a.si - b.si);
+
+  // Remove from highest index to lowest in each source session so indices stay valid.
+  const removeBySession = new Map();
+  items.forEach(item => {
+    if(!removeBySession.has(item.si)) removeBySession.set(item.si, []);
+    removeBySession.get(item.si).push(item.qi);
+  });
+  removeBySession.forEach((indices, si) => {
+    indices.sort((a,b) => b - a).forEach(qi => state.sessions[si].questions.splice(qi, 1));
+  });
+
+  let insertIndex;
+  if(targetPositionValue === "beginning"){
+    insertIndex = 0;
+  }else if(targetPositionValue === "end"){
+    insertIndex = targetSession.questions.length;
+  }else if(targetPositionValue.startsWith("after:")){
+    const afterOriginalIndex = Number(targetPositionValue.split(":")[1] || 0);
+    const removedBeforeOrAt = items.filter(item => item.si === targetSessionIndex && item.qi <= afterOriginalIndex).length;
+    insertIndex = Math.min(afterOriginalIndex - removedBeforeOrAt + 1, targetSession.questions.length);
+    if(insertIndex < 0) insertIndex = 0;
+  }else{
+    insertIndex = targetSession.questions.length;
+  }
+
+  targetSession.questions.splice(insertIndex, 0, ...items.map(item => item.question));
+  selectedAdmin.session = targetSessionIndex;
+  selectedAdmin.question = insertIndex;
+  currentSessionIndex = Math.min(currentSessionIndex, state.sessions.length - 1);
+  if(currentSessionIndex === targetSessionIndex) currentQuestionIndex = Math.min(currentQuestionIndex, targetSession.questions.length - 1);
+  rebuildAnswersFromQuestionMap(answerByQuestion);
+  smartMoveSelected.clear();
+  smartMoveSelected.add(`${selectedAdmin.session}:${selectedAdmin.question}`);
+  saveState();
+  renderAdminList();
+  loadAdminEditor();
+  render();
+  refreshSmartMovePanel();
+  if(status) status.textContent = `Moved ${items.length} question${items.length === 1 ? "" : "s"} to ${targetSession.name}, starting at question ${insertIndex + 1}.`;
+}
+document.getElementById("smartMoveQuestionBtn").onclick = () => { showToolBox("moveQuestionBox"); refreshSmartMovePanel(); };
+document.getElementById("moveTargetSession").addEventListener("change", refreshSmartMovePanel);
+document.getElementById("applySmartMoveBtn").onclick = applySmartMoveQuestion;
+document.getElementById("moveSingleModeBtn").onclick = () => setSmartMoveMode("single");
+document.getElementById("moveMultiModeBtn").onclick = () => setSmartMoveMode("multi");
+document.getElementById("moveAllModeBtn").onclick = () => setSmartMoveMode("all");
+document.getElementById("moveSelectAllBtn").onclick = () => {
+  const s = state.sessions[selectedAdmin.session];
+  if(s) s.questions.forEach((q, qi) => smartMoveSelected.add(`${selectedAdmin.session}:${qi}`));
+  refreshSmartMovePanel();
+};
+document.getElementById("moveClearAllBtn").onclick = () => { smartMoveSelected.clear(); refreshSmartMovePanel(); };
+
+function showToolBox(id){
+  ["securityBox","moveQuestionBox","headerBox","bgBox"].forEach(boxId => {
+    const box = document.getElementById(boxId);
+    if(box) box.classList.toggle("active", boxId === id);
+  });
+  const activeBox = document.getElementById(id);
+  if(activeBox) activeBox.scrollIntoView({behavior:"smooth", block:"nearest"});
+}
+document.getElementById("securityBtn").onclick = () => {
+  showToolBox("securityBox");
+};
+document.getElementById("headerBtn").onclick = () => {
+  document.getElementById("headerTitleInput").value = state.header.title;
+  document.getElementById("headerSubtitleInput").value = state.header.subtitle;
+  showToolBox("headerBox");
+};
+function saveHeader(){
+  state.header.title = document.getElementById("headerTitleInput").value.trim() || ORIGINAL_HEADER.title;
+  state.header.subtitle = document.getElementById("headerSubtitleInput").value.trim() || ORIGINAL_HEADER.subtitle;
+  saveState(); applyHeader();
+}
+document.getElementById("saveHeaderBtn").onclick = saveHeader;
+document.getElementById("bgBtn").onclick = () => { loadBackgroundInputs(); showToolBox("bgBox"); };
+function loadBackgroundInputs(){
+  const bg = state.background || ORIGINAL_BACKGROUND;
+  document.getElementById("bgImageInput").value = bg.imageUrl || "";
+  document.getElementById("bgVideoInput").value = bg.videoUrl || "";
+  document.getElementById("bgOpacityInput").value = bg.overlayOpacity || 0;
+  document.getElementById("bgOpacityLabel").textContent = bg.overlayOpacity || 0;
+  const upload = document.getElementById("bgVideoUpload");
+  if(upload) upload.value = "";
+  updateVideoButtons();
+}
+function saveBackgroundInputs(){
+  const newVideoUrl = document.getElementById("bgVideoInput").value.trim();
+  state.background = {
+    imageUrl: document.getElementById("bgImageInput").value.trim(),
+    videoUrl: newVideoUrl,
+    uploadedVideoData: newVideoUrl ? "" : (state.background?.uploadedVideoData || ""),
+    overlayOpacity: Number(document.getElementById("bgOpacityInput").value || 0),
+    muted: state.background?.muted !== false,
+    playing: state.background?.playing !== false
+  };
+  document.getElementById("bgOpacityLabel").textContent = state.background.overlayOpacity;
+  saveState(); applyBackground();
+}
+document.getElementById("bgImageInput").addEventListener("input", saveBackgroundInputs);
+document.getElementById("bgVideoInput").addEventListener("input", saveBackgroundInputs);
+document.getElementById("bgOpacityInput").addEventListener("input", saveBackgroundInputs);
+
+document.getElementById("bgVideoUpload").addEventListener("change", event => {
+  const file = event.target.files && event.target.files[0];
+  if(!file) return;
+  if(!file.type.startsWith("video/")){
+    alert("Please choose a video file.");
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = () => {
+    try{
+      state.background = state.background || deepClone(ORIGINAL_BACKGROUND);
+      state.background.uploadedVideoData = reader.result;
+      state.background.videoUrl = "";
+      state.background.playing = true;
+      state.background.muted = true;
+      document.getElementById("bgVideoInput").value = "";
+      saveState();
+      applyBackground();
+      alert("Video uploaded. It is saved in this browser.");
+    }catch(e){
+      alert("This video is too large to save in localStorage. Try a smaller video or use a direct .mp4 link.");
+      state.background.uploadedVideoData = "";
+      applyBackground();
+    }
+  };
+  reader.readAsDataURL(file);
+});
+document.getElementById("removeBackgroundBtn").onclick = () => {
+  state.background = deepClone(ORIGINAL_BACKGROUND);
+  saveState(); loadBackgroundInputs(); applyBackground();
+};
+document.getElementById("videoMuteBtn").onclick = () => {
+  state.background.muted = !(state.background?.muted !== false);
+  saveState(); applyBackground();
+};
+document.getElementById("videoPlayBtn").onclick = () => {
+  state.background.playing = !(state.background?.playing !== false);
+  saveState(); applyBackground();
+};
+
+function openOptions(){ document.getElementById("optionsOverlay").style.display = "block"; refreshOptionsPanel(); }
+function closeOptions(){ document.getElementById("optionsOverlay").style.display = "none"; }
+function setActiveTab(tabId){
+  document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active", b.dataset.tab===tabId));
+  document.querySelectorAll(".tab-pane").forEach(p=>p.classList.toggle("active", p.id===tabId));
+}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>setActiveTab(b.dataset.tab));
+function refreshOptionsPanel(){
+  fillSessionSelects();
+  updatePositionSelect();
+  updateBulkAfterSelect();
+  clearNewQuestionForm();
+  renderDeleteQuestionList();
+  updateDeleteSessionWarning();
+}
+function fillSessionSelects(){
+  ["newQuestionSession","bulkQuestionSession","deleteQuestionFilter","deleteSessionSelect"].forEach(id=>{
+    const sel = document.getElementById(id);
+    sel.innerHTML = "";
+    if(id === "deleteQuestionFilter"){
+      const all = document.createElement("option");
+      all.value = "all"; all.textContent = "All sessions"; sel.appendChild(all);
+    }
+    state.sessions.forEach((s,i)=>{
+      const opt = document.createElement("option");
+      opt.value = i; opt.textContent = `${s.name} (${s.questions.length})`; sel.appendChild(opt);
+    });
+  });
+}
+function updatePositionSelect(){
+  const pos = document.getElementById("newQuestionPosition");
+  pos.innerHTML = "";
+  [["beginning","Beginning"],["after","After question X"],["end","End of session"]].forEach(([v,t])=>{
+    const opt = document.createElement("option"); opt.value=v; opt.textContent=t; pos.appendChild(opt);
+  });
+  updateAfterSelect();
+}
+function updateAfterSelect(){
+  const si = Number(document.getElementById("newQuestionSession").value || 0);
+  const after = document.getElementById("newQuestionAfter");
+  after.innerHTML = "";
+  const s = state.sessions[si];
+  if(s){
+    s.questions.forEach((q,i)=>{
+      const opt = document.createElement("option");
+      opt.value = i; opt.textContent = `${i+1}. ${q.q.slice(0,50)}`; after.appendChild(opt);
+    });
+  }
+  after.disabled = document.getElementById("newQuestionPosition").value !== "after" || !s || !s.questions.length;
+}
+function updateBulkAfterSelect(){
+  const si = Number(document.getElementById("bulkQuestionSession").value || 0);
+  const after = document.getElementById("bulkQuestionAfter");
+  if(!after) return;
+  after.innerHTML = "";
+  const s = state.sessions[si];
+  if(s){
+    s.questions.forEach((q,i)=>{
+      const opt = document.createElement("option");
+      opt.value = i; opt.textContent = `${i+1}. ${q.q.slice(0,50)}`; after.appendChild(opt);
+    });
+  }
+  after.disabled = document.getElementById("bulkQuestionPosition").value !== "after" || !s || !s.questions.length;
+}
+document.getElementById("newQuestionSession").onchange = updateAfterSelect;
+document.getElementById("newQuestionPosition").onchange = updateAfterSelect;
+document.getElementById("bulkQuestionSession").onchange = updateBulkAfterSelect;
+document.getElementById("bulkQuestionPosition").onchange = updateBulkAfterSelect;
+function refreshNewCorrectAnswer(){
+  refreshAnswerSelect("newCorrectAnswer", document.querySelectorAll("#newOptionRows input").length, document.getElementById("newCorrectAnswer").value || 0);
+}
+function clearNewQuestionForm(){
+  document.getElementById("newQuestionText").value = "";
+  document.getElementById("newBulkOptions").value = "";
+  const rows = document.getElementById("newOptionRows");
+  rows.innerHTML = "";
+  ["A. Option A","B. Option B","C. Option C","D. Option D"].forEach(v=>rows.appendChild(makeOptionRow("newOptionRows", v, refreshNewCorrectAnswer)));
+  refreshNewCorrectAnswer();
+}
+document.getElementById("newAddOptionBtn").onclick = () => {
+  const rows = document.getElementById("newOptionRows");
+  rows.appendChild(makeOptionRow("newOptionRows", `${optionLabel(rows.querySelectorAll("input").length)}. New option`, refreshNewCorrectAnswer));
+  refreshNewCorrectAnswer();
+};
+document.getElementById("splitNewBulkBtn").onclick = () => {
+  const lines = document.getElementById("newBulkOptions").value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+  if(lines.length < 2){ alert("Paste at least 2 options, one per line."); return; }
+  const rows = document.getElementById("newOptionRows");
+  rows.innerHTML = "";
+  lines.forEach(line=>rows.appendChild(makeOptionRow("newOptionRows", line, refreshNewCorrectAnswer)));
+  refreshNewCorrectAnswer();
+};
+
+
+
+
+/*
+Accepted bulk formats:
+1- Question text
+A- Option
+B- Option
+
+2. Question text
+A. Option
+B. Option
+
+3) Question text
+a) Option
+b) Option
+*/
+
+
+let parsedBulkQuestions = [];
+
+function setAddTab(which){
+  const single = which === "single";
+  document.getElementById("singleAddPanel").classList.toggle("active", single);
+  document.getElementById("bulkQuestionPanel").classList.toggle("active", !single);
+  document.getElementById("singleAddTabBtn").classList.toggle("active", single);
+  document.getElementById("bulkQuestionTabBtn").classList.toggle("active", !single);
+}
+
+function cleanOptionLine(line){
+  return line.replace(/^\s*(?:[A-Za-z]|\d+)\s*[\.\)\-:]\s*/, "").trim();
+}
+function optionLetterToIndex(letter){
+  const value = String(letter || "").trim();
+  if(/^\d+$/.test(value)) return Math.max(0, Number(value) - 1);
+  const ch = value.toUpperCase();
+  if(!/^[A-Z]$/.test(ch)) return -1;
+  return ch.charCodeAt(0) - 65;
+}
+function indexToLetter(index){
+  return String.fromCharCode(65 + Number(index));
+}
+function stripQuestionPrefix(line){
+  return line
+    .replace(/^\s*(?:Question|Q)\s*\d+\s*[\.\)\-:]?\s*/i, "")
+    .replace(/^\s*\d+\s*[\.\)\-:]\s*/, "")
+    .trim();
+}
+function isNumberedQuestionStart(line){
+  return /^\s*(?:(?:Question|Q)\s*\d+|\d+)\s*[\.\)\-:]?\s+\S+/i.test(line);
+}
+function isLetterOptionLine(line){
+  return /^\s*[A-Za-z]\s*[\.\)\-:]\s+\S+/.test(line);
+}
+function isNumberOptionLine(line){
+  return /^\s*\d+\s*[\.\)\-:]\s+\S+/.test(line);
+}
+function isAnswerLine(line){
+  return /^\s*(?:Answer|Ans|Correct(?:\s*Answer)?)\s*[:\-]?\s*([A-Za-z]|\d+)\s*$/i.test(line);
+}
+function parseAnswerValue(line){
+  const match = line.match(/^\s*(?:Answer|Ans|Correct(?:\s*Answer)?)\s*[:\-]?\s*([A-Za-z]|\d+)\s*$/i);
+  return match ? optionLetterToIndex(match[1]) : -1;
+}
+function parseBulkAnswerKeyText(text){
+  const answerMap = {};
+  const source = String(text || "")
+    .replace(/\r/g, "\n")
+    .replace(/[;，]/g, "\n");
+
+  const patterns = [
+    /(?:^|[\s,])(?:Question|Q|No\.?)\s*(\d+)\s*(?:[\.\)\-:=]|Answer|Ans|Correct)?\s*(?:Answer|Ans|Correct(?:\s*Answer)?)?\s*[:=\-]?\s*([A-Za-z])(?=$|[\s,;])/gi,
+    /(?:^|[\s,])(\d+)\s*[\.\)\-:=]?\s*(?:Answer|Ans|Correct(?:\s*Answer)?)?\s*[:=\-]?\s*([A-Za-z])(?=$|[\s,;])/gi,
+    /(?:^|[\s,])(\d+)([A-Za-z])(?=$|[\s,;])/gi
+  ];
+
+  patterns.forEach(regex => {
+    let match;
+    while((match = regex.exec(source)) !== null){
+      const questionNumber = Number(match[1]);
+      const answerIndex = optionLetterToIndex(match[2]);
+      if(questionNumber > 0 && answerIndex >= 0){
+        answerMap[questionNumber - 1] = answerIndex;
+      }
+    }
+  });
+
+  return answerMap;
+}
+
+function applyBulkAnswerKey(showAlert = true){
+  const keyBox = document.getElementById("bulkAnswerKeyText");
+  if(!keyBox) return { applied: 0, ignored: 0 };
+
+  const answerMap = parseBulkAnswerKeyText(keyBox.value);
+  let applied = 0;
+  let ignored = 0;
+
+  Object.keys(answerMap).forEach(key => {
+    const questionIndex = Number(key);
+    const answerIndex = answerMap[key];
+    const item = parsedBulkQuestions[questionIndex];
+    if(item && answerIndex >= 0 && answerIndex < item.options.length){
+      item.answer = answerIndex;
+      item.ok = Boolean(item.q) && item.options.length >= 2;
+      applied++;
+    } else {
+      ignored++;
+    }
+  });
+
+  renderBulkQuestionsPreview();
+  if(showAlert){
+    if(applied) alert(`Applied ${applied} answer(s).${ignored ? ` Ignored ${ignored} invalid answer(s).` : ""}`);
+    else alert("No valid answers found. Try formats like 1.a, 2.c, 3 - D, or Q4 Answer E.");
+  }
+  return { applied, ignored };
+}
+
+function looksLikeQuestionSentence(line){
+  const text = line.trim();
+  if(!text) return false;
+  if(isLetterOptionLine(text) || isAnswerLine(text)) return false;
+  return /[?？:]$/.test(text) || text.split(/\s+/).length >= 4;
+}
+
+function splitIntoQuestionBlocks(text){
+  const rawLines = text.replace(/\r/g, "").split("\n");
+  const blocks = [];
+  let current = [];
+  let sawOptions = false;
+
+  const flush = () => {
+    while(current.length && !current[0].trim()) current.shift();
+    while(current.length && !current[current.length - 1].trim()) current.pop();
+    if(current.length) blocks.push(current.slice());
+    current = [];
+    sawOptions = false;
+  };
+
+  for(let i = 0; i < rawLines.length; i++){
+    const original = rawLines[i];
+    const line = original.trim();
+
+    if(!line){
+      if(current.length && sawOptions) flush();
+      continue;
+    }
+
+    const numberedStart = isNumberedQuestionStart(line);
+    const possibleNewQuestion = current.length && sawOptions && !isLetterOptionLine(line) && !isAnswerLine(line) && looksLikeQuestionSentence(line);
+
+    if(numberedStart && current.length){
+      flush();
+    } else if(possibleNewQuestion){
+      flush();
+    }
+
+    current.push(line);
+    if(isLetterOptionLine(line)) sawOptions = true;
+  }
+  flush();
+  return blocks;
+}
+
+function parseBulkQuestionsText(text){
+  const blocks = splitIntoQuestionBlocks(text);
+  const parsed = [];
+
+  for(const block of blocks){
+    let answer = -1;
+    const body = [];
+
+    for(const line of block){
+      if(isAnswerLine(line)){
+        answer = parseAnswerValue(line);
+      } else {
+        body.push(line);
+      }
+    }
+
+    const optionIndexes = [];
+    body.forEach((line, idx) => {
+      if(isLetterOptionLine(line)) optionIndexes.push(idx);
+    });
+
+    let questionText = "";
+    let options = [];
+
+    if(optionIndexes.length){
+      const firstOption = optionIndexes[0];
+      questionText = stripQuestionPrefix(body.slice(0, firstOption).join(" "));
+
+      options = optionIndexes.map((idx, n) => {
+        const line = body[idx];
+        const match = line.match(/^\s*([A-Za-z])\s*[\.\)\-:]\s+/);
+        const letter = match ? match[1].toUpperCase() : indexToLetter(n);
+        return `${letter}. ${cleanOptionLine(line)}`;
+      });
+    } else {
+      questionText = stripQuestionPrefix(body[0] || "");
+      const candidateLines = body.slice(1).filter(Boolean);
+      options = candidateLines.map((line, idx) => `${indexToLetter(idx)}. ${cleanOptionLine(line)}`);
+    }
+
+    if(answer < 0 && options.length) answer = 0;
+
+    const ok = Boolean(questionText) && options.length >= 2 && answer >= 0 && answer < options.length;
+    parsed.push({ q: questionText, options, answer, ok });
+  }
+
+  return parsed;
+}
+
+function renderBulkQuestionsPreview(){
+  const box = document.getElementById("bulkQuestionsPreview");
+  const importBtn = document.getElementById("importBulkQuestionsBtn");
+  if(!box || !importBtn) return;
+
+  if(!parsedBulkQuestions.length){
+    box.innerHTML = '<div class="small-muted">Parsed questions preview will appear here.</div>';
+    importBtn.disabled = true;
+    return;
+  }
+
+  const validCount = parsedBulkQuestions.filter(item => item.ok).length;
+  box.innerHTML = `<div class="${validCount === parsedBulkQuestions.length ? "bulk-ok" : "bulk-bad"}">${validCount}/${parsedBulkQuestions.length} questions ready. Review each question. The answer key can set correct answers automatically.</div>`;
+
+  parsedBulkQuestions.forEach((item, index) => {
+    const div = document.createElement("div");
+    div.className = "bulk-preview-item";
+
+    const optionsHtml = item.options.map((option, optionIndex) => {
+      const cleanText = option.replace(/^[A-Za-z]\.\s*/i, "");
+      return `<option value="${optionIndex}" ${item.answer === optionIndex ? "selected" : ""}>${indexToLetter(optionIndex)} — ${escapeHtml(cleanText)}</option>`;
+    }).join("");
+
+    div.innerHTML = `
+      <label>Question ${index + 1}</label>
+      <textarea class="bulk-preview-question" data-bulk-question="${index}">${escapeHtml(item.q || "")}</textarea>
+
+      <div class="small-muted">${item.options.map(option => escapeHtml(option)).join("<br>")}</div>
+
+      <label>Choose correct answer</label>
+      <select class="bulk-answer-select" data-bulk-index="${index}">
+        ${optionsHtml}
+      </select>
+
+      <div class="${item.ok ? "bulk-ok" : "bulk-bad"}">${item.ok ? "Ready" : "Check question/options format"}</div>
+    `;
+    box.appendChild(div);
+  });
+
+  box.querySelectorAll(".bulk-answer-select").forEach(select => {
+    select.onchange = () => {
+      const index = Number(select.dataset.bulkIndex);
+      parsedBulkQuestions[index].answer = Number(select.value);
+      parsedBulkQuestions[index].ok =
+        Boolean(parsedBulkQuestions[index].q) &&
+        parsedBulkQuestions[index].options.length >= 2 &&
+        parsedBulkQuestions[index].answer >= 0 &&
+        parsedBulkQuestions[index].answer < parsedBulkQuestions[index].options.length;
+      renderBulkQuestionsPreview();
+    };
+  });
+
+  box.querySelectorAll(".bulk-preview-question").forEach(textarea => {
+    textarea.oninput = () => {
+      const index = Number(textarea.dataset.bulkQuestion);
+      parsedBulkQuestions[index].q = textarea.value.trim();
+      parsedBulkQuestions[index].ok =
+        Boolean(parsedBulkQuestions[index].q) &&
+        parsedBulkQuestions[index].options.length >= 2 &&
+        parsedBulkQuestions[index].answer >= 0 &&
+        parsedBulkQuestions[index].answer < parsedBulkQuestions[index].options.length;
+    };
+  });
+
+  importBtn.disabled = validCount !== parsedBulkQuestions.length || validCount === 0;
+}
+
+function parseBulkQuestions(){
+  parsedBulkQuestions = parseBulkQuestionsText(document.getElementById("bulkQuestionsText").value.trim());
+  const keyBox = document.getElementById("bulkAnswerKeyText");
+  if(keyBox && keyBox.value.trim()){
+    applyBulkAnswerKey(false);
+  } else {
+    renderBulkQuestionsPreview();
+  }
+}
+
+function importBulkQuestions(){
+  const valid = parsedBulkQuestions.filter(item => item.ok).map(item => normalizeQuestion({
+    q: item.q,
+    options: item.options,
+    answer: item.answer
+  }));
+
+  if(!valid.length){
+    alert("No valid questions to import.");
+    return;
+  }
+
+  const sessionIndex = Number(document.getElementById("bulkQuestionSession").value || 0);
+  const session = state.sessions[sessionIndex];
+  if(!session) return;
+
+  const position = document.getElementById("bulkQuestionPosition").value;
+  let insertAt = session.questions.length;
+  if(position === "beginning") insertAt = 0;
+  if(position === "after") insertAt = Number(document.getElementById("bulkQuestionAfter").value || -1) + 1;
+  session.questions.splice(insertAt, 0, ...valid);
+
+  currentSessionIndex = sessionIndex;
+  currentQuestionIndex = insertAt;
+  showScore = false;
+
+  saveState();
+  parsedBulkQuestions = [];
+  document.getElementById("bulkQuestionsText").value = "";
+  const keyBox = document.getElementById("bulkAnswerKeyText");
+  if(keyBox) keyBox.value = "";
+  renderBulkQuestionsPreview();
+  refreshOptionsPanel();
+  updateBulkAfterSelect();
+  renderAdminList();
+  loadAdminEditor();
+  render();
+
+  alert(`Imported ${valid.length} question(s).`);
+}
+
+function saveNewQuestion(){
+  const si = Number(document.getElementById("newQuestionSession").value || 0);
+  const s = state.sessions[si];
+  if(!s) return;
+  const opts = optionRowsToArray("newOptionRows");
+  if(opts.length < 2){ alert("Please add at least 2 options."); return; }
+  const q = normalizeQuestion({
+    q: document.getElementById("newQuestionText").value.trim() || "New question",
+    options: opts,
+    answer: Number(document.getElementById("newCorrectAnswer").value || 0)
+  });
+  const pos = document.getElementById("newQuestionPosition").value;
+  let insertAt = s.questions.length;
+  if(pos === "beginning") insertAt = 0;
+  if(pos === "after") insertAt = Number(document.getElementById("newQuestionAfter").value || -1) + 1;
+  s.questions.splice(insertAt,0,q);
+  currentSessionIndex = si;
+  currentQuestionIndex = insertAt;
+  showScore = false;
+  saveState(); refreshOptionsPanel(); renderAdminList(); render();
+  alert("Question added.");
+}
+document.getElementById("saveNewQuestionBtn").onclick = saveNewQuestion;
+document.getElementById("singleAddTabBtn").onclick = () => setAddTab("single");
+document.getElementById("bulkQuestionTabBtn").onclick = () => setAddTab("bulk");
+document.getElementById("parseBulkQuestionsBtn").onclick = parseBulkQuestions;
+const applyBulkAnswerKeyBtn = document.getElementById("applyBulkAnswerKeyBtn");
+if(applyBulkAnswerKeyBtn) applyBulkAnswerKeyBtn.onclick = () => applyBulkAnswerKey(true);
+document.getElementById("importBulkQuestionsBtn").onclick = importBulkQuestions;
+
+function renderDeleteQuestionList(){
+  const box = document.getElementById("deleteQuestionList");
+  box.innerHTML = "";
+  const filter = document.getElementById("deleteQuestionFilter").value;
+  state.sessions.forEach((s,si)=>{
+    if(filter !== "all" && Number(filter) !== si) return;
+    s.questions.forEach((q,qi)=>{
+      const key = `${si}:${qi}`;
+      const row = document.createElement("label");
+      row.className = "check-row";
+      const cb = document.createElement("input");
+      cb.type = "checkbox";
+      cb.dataset.key = key;
+      cb.checked = deleteSelected.has(key);
+      cb.onchange = () => {
+        if(cb.checked) deleteSelected.add(key); else deleteSelected.delete(key);
+        document.getElementById("deleteSelectedInfo").textContent = `${deleteSelected.size} selected`;
+      };
+      const text = document.createElement("span");
+      text.textContent = `${s.name} Q${qi + 1}: ${q.q}`;
+      row.appendChild(cb); row.appendChild(text); box.appendChild(row);
+    });
+  });
+  document.getElementById("deleteSelectedInfo").textContent = `${deleteSelected.size} selected`;
+}
+document.getElementById("deleteQuestionFilter").onchange = renderDeleteQuestionList;
+document.getElementById("selectVisibleQuestionsBtn").onclick = selectAllVisibleQuestions;
+document.getElementById("clearSelectedQuestionsBtn").onclick = clearSelectedQuestions;
+
+function getVisibleDeleteKeys(){
+  const keys = [];
+  const filter = document.getElementById("deleteQuestionFilter").value;
+  state.sessions.forEach((s, si) => {
+    if(filter !== "all" && Number(filter) !== si) return;
+    s.questions.forEach((q, qi) => keys.push(`${si}:${qi}`));
+  });
+  return keys;
+}
+function refreshDeleteCheckboxes(){
+  document.querySelectorAll("#deleteQuestionList input[type='checkbox']").forEach(cb => {
+    cb.checked = deleteSelected.has(cb.dataset.key);
+  });
+  document.getElementById("deleteSelectedInfo").textContent = `${deleteSelected.size} selected`;
+}
+function selectAllVisibleQuestions(){
+  getVisibleDeleteKeys().forEach(key => deleteSelected.add(key));
+  refreshDeleteCheckboxes();
+}
+function clearSelectedQuestions(){
+  deleteSelected.clear();
+  refreshDeleteCheckboxes();
+}
+
+function deleteSelectedQuestions(){
+  if(deleteSelected.size === 0){ alert("Please select at least one question."); return; }
+  if(!confirm(`Delete ${deleteSelected.size} selected question(s)?`)) return;
+  const bySession = {};
+  deleteSelected.forEach(k=>{
+    const [si,qi] = k.split(":").map(Number);
+    if(!bySession[si]) bySession[si] = [];
+    bySession[si].push(qi);
+  });
+  Object.keys(bySession).map(Number).sort((a,b)=>b-a).forEach(si=>{
+    bySession[si].sort((a,b)=>b-a).forEach(qi=>state.sessions[si].questions.splice(qi,1));
+  });
+  deleteSelected.clear();
+  selectedAdmin = {session:0, question:0};
+  currentQuestionIndex = 0; showScore = false;
+  saveState(); refreshOptionsPanel(); renderAdminList(); loadAdminEditor(); render();
+}
+document.getElementById("deleteSelectedQuestionsBtn").onclick = deleteSelectedQuestions;
+
+function addSession(){
+  const typed = document.getElementById("newSessionName").value.trim();
+  const name = typed || prompt("Enter session name/number", `Session ${state.sessions.length + 1}`) || `Session ${state.sessions.length + 1}`;
+  state.sessions.push({name, questions:[]});
+  document.getElementById("newSessionName").value = "";
+  currentSessionIndex = state.sessions.length - 1;
+  currentQuestionIndex = 0; showScore = false;
+  saveState(); refreshOptionsPanel(); renderAdminList(); render();
+}
+document.getElementById("addSessionBtn").onclick = addSession;
+function updateDeleteSessionWarning(){
+  const si = Number(document.getElementById("deleteSessionSelect").value || 0);
+  const s = state.sessions[si];
+  document.getElementById("deleteSessionWarning").textContent = s ? `This will delete all ${s.questions.length} questions in this session.` : "No session selected.";
+}
+document.getElementById("deleteSessionSelect").onchange = updateDeleteSessionWarning;
+function deleteSession(){
+  if(state.sessions.length <= 1){ alert("At least one session must remain."); return; }
+  const si = Number(document.getElementById("deleteSessionSelect").value || 0);
+  const s = state.sessions[si];
+  if(!s) return;
+  if(!confirm(`This will delete all ${s.questions.length} questions in this session. Continue?`)) return;
+  state.sessions.splice(si,1);
+  currentSessionIndex = Math.min(currentSessionIndex, state.sessions.length - 1);
+  currentQuestionIndex = 0; selectedAdmin = {session:0, question:0}; showScore = false;
+  saveState(); refreshOptionsPanel(); renderAdminList(); loadAdminEditor(); render();
+}
+document.getElementById("deleteSessionBtn").onclick = deleteSession;
+
+function resetOriginal(){
+  if(!confirm("Reset to Original? This will remove all saved edits.")) return;
+  localStorage.removeItem(STORAGE_KEY);
+  state = buildOriginalState();
+  answers = {};
+  currentSessionIndex = 0; currentQuestionIndex = 0; selectedAdmin = {session:0, question:0}; showScore = false;
+  saveState(); loadBackgroundInputs(); applyButtonLayout(); renderAdminList(); loadAdminEditor(); refreshOptionsPanel(); render();
+}
+document.getElementById("resetOriginalBtn").onclick = resetOriginal;
+
+function escapeHtml(value){
+  return String(value).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#039;");
+}
+function exportAsHtml(){
+  saveAdminEditor(); saveHeader(); saveBackgroundInputs(); saveAdminButtonOrder(); applyButtonLayout();
+  const flat = [];
+  const sizes = [];
+  state.sessions.forEach(s=>{ sizes.push(s.questions.length); s.questions.forEach(q=>flat.push(normalizeQuestion(q))); });
+  let html = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+  html = html.replace(/const ORIGINAL_HEADER = \{[\s\S]*?\};/, "const ORIGINAL_HEADER = " + JSON.stringify(state.header, null, 2) + ";");
+  html = html.replace(/const ORIGINAL_BACKGROUND = \{[\s\S]*?\};/, "const ORIGINAL_BACKGROUND = " + JSON.stringify(state.background, null, 2) + ";");
+  state.buttonLayout = state.buttonLayout || deepClone(ORIGINAL_BUTTON_LAYOUT);
+  state.buttonLayout.adminActionOrder = normalizeAdminActionOrder(state.buttonLayout.adminActionOrder);
+  state.buttonLayout.adminButtonPositions = {};
+  html = html.replace(/const ORIGINAL_BUTTON_LAYOUT = \{[\s\S]*?\};/, "const ORIGINAL_BUTTON_LAYOUT = " + JSON.stringify(state.buttonLayout, null, 2) + ";");
+  html = html.replace(/const ADMIN_PASSWORD = [\s\S]*?;/, "const ADMIN_PASSWORD = " + JSON.stringify(getAdminPassword()) + ";");
+  html = html.replace(/const ORIGINAL_SESSION_SIZES = \[[\s\S]*?\];/, "const ORIGINAL_SESSION_SIZES = " + JSON.stringify(sizes) + ";");
+  html = html.replace(/const ORIGINAL_QUESTIONS = \[[\s\S]*?\];\n\nlet state/, "const ORIGINAL_QUESTIONS = " + JSON.stringify(flat, null, 2).replace(/<\/script>/g,"<\\/script>") + ";\n\nlet state");
+  html = html.replace(/<h1 id="siteTitle">[\s\S]*?<\/h1>/, '<h1 id="siteTitle">' + escapeHtml(state.header.title) + '</h1>');
+  html = html.replace(/<p id="siteSubtitle">[\s\S]*?<\/p>/, '<p id="siteSubtitle">' + escapeHtml(state.header.subtitle) + '</p>');
+  html = html.replace(/<div class="overlay" id="adminOverlay"[^>]*>/, '<div class="overlay" id="adminOverlay" style="display: none;">');
+  html = html.replace(/<div id="passwordGate" class="password-box"[^>]*>/, '<div id="passwordGate" class="password-box" style="display: block;">');
+  html = html.replace(/<div class="panel" id="adminPanel"[^>]*>/, '<div class="panel" id="adminPanel" style="display: none;">');
+  const blob = new Blob([html], {type:"text/html"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = "norton_surgical_pathology_1_edited_quiz.html";
+  document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+}
+document.getElementById("exportHtmlBtn").onclick = exportAsHtml;
+document.getElementById("saveAdminPasswordBtn").onclick = changeAdminPassword;
+
+document.getElementById("adminFab").onclick = openAdmin;
+document.getElementById("passwordSubmit").onclick = checkPassword;
+document.getElementById("passwordCancel").onclick = closeAdmin;
+
+document.getElementById("togglePasswordBtn").onchange = () => {
+  const input = document.getElementById("adminPassword");
+  const toggle = document.getElementById("togglePasswordBtn");
+  input.type = toggle.checked ? "text" : "password";
+};
+document.getElementById("adminPassword").addEventListener("keydown", e=>{ if(e.key === "Enter") checkPassword(); });
+document.getElementById("closeAdmin").onclick = closeAdmin;
+document.getElementById("adminGearBtn").onclick = openOptions;
+document.getElementById("closeOptions").onclick = closeOptions;
+document.getElementById("adminOverlay").addEventListener("click", e=>{ if(e.target.id === "adminOverlay") closeAdmin(); });
+document.getElementById("optionsOverlay").addEventListener("click", e=>{ if(e.target.id === "optionsOverlay") closeOptions(); });
+
+applyButtonLayout();
+initAdminButtonDrag();
+render();
+</script>
+
+
+</body></html>
